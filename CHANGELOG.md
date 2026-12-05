@@ -1,5 +1,6 @@
 ### UNRELEASED
 - Makefile: suppress deprecated declaration warnings on macOS
+- global: zero-initialize the global scratch buffers
 
 ### 20261101
 - Extracted portable `p_openpty()` and `p_login_tty()` helpers from PTY session setup.

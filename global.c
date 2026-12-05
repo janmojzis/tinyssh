@@ -19,8 +19,8 @@ for 2 versatile buffers.
 #include "trymlock.h"
 #include "global.h"
 
-unsigned char global_bspace1[GLOBAL_BSIZE];
-unsigned char global_bspace2[GLOBAL_BSIZE];
+unsigned char global_bspace1[GLOBAL_BSIZE] = {0};
+unsigned char global_bspace2[GLOBAL_BSIZE] = {0};
 
 /*
 Initialize memory space.
