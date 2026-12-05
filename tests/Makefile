@@ -3,6 +3,10 @@ CFLAGS+=-W -Wall -Os -fPIC -fwrapv -I../cryptoint
 LDFLAGS?=
 CPPFLAGS?=
 
+ifeq ($(shell uname -s),Darwin)
+CFLAGS += -Wno-deprecated-declarations
+endif
+
 PROGRAMS=_tinysshd-printkex _tinysshd-test-auth-protocol _tinysshd-test-channel-early-eof _tinysshd-test-channel-flow _tinysshd-test-channel-protocol _tinysshd-test-closefrom _tinysshd-test-global-request _tinysshd-test-hello1 _tinysshd-test-hello2 _tinysshd-test-ignore _tinysshd-test-kex-protocol _tinysshd-test-kex1 _tinysshd-test-kex2 _tinysshd-test-packet _tinysshd-test-pty _tinysshd-test-rekey-protocol _tinysshd-test-sequence _tinysshd-test-sig _tinysshd-unauthenticated test-crypto tinysshd _tinysshd-test-log _tinysshd-test-kex-loworder
 LINKS=tinysshd-makekey tinysshd-printkey
 SSHLINKS=tinysshnoneauthd

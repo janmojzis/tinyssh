@@ -10,6 +10,11 @@ export LANG
     echo "LDFLAGS?="
     echo "CPPFLAGS?="
     echo
+
+    echo 'ifeq ($(shell uname -s),Darwin)'
+    echo 'CFLAGS += -Wno-deprecated-declarations'
+    echo 'endif'
+    echo
     echo "DESTDIR?="
     echo "PREFIX?=/usr/local"
     echo

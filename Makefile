@@ -3,6 +3,10 @@ CFLAGS+=-W -Wall -Os -fPIC -fwrapv -Icryptoint
 LDFLAGS?=
 CPPFLAGS?=
 
+ifeq ($(shell uname -s),Darwin)
+CFLAGS += -Wno-deprecated-declarations
+endif
+
 DESTDIR?=
 PREFIX?=/usr/local
 

@@ -65,6 +65,11 @@ done
     echo 'LDFLAGS?='
     echo 'CPPFLAGS?='
     echo
+
+    echo 'ifeq ($(shell uname -s),Darwin)'
+    echo 'CFLAGS += -Wno-deprecated-declarations'
+    echo 'endif'
+    echo
     echo "PROGRAMS=$programs"
     echo "LINKS=$links"
     echo "OBJECTS=$objects"
