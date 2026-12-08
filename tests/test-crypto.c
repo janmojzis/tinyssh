@@ -495,6 +495,7 @@ void endianness(unsigned char *e, unsigned long long words,
 #include "_crypto-test_sort_uint32.inc"
 #include "_crypto-test_hash_sha256.inc"
 #include "_crypto-test_hash_sha512.inc"
+#include "_crypto-test_xof_shake.inc"
 #include "_crypto-test_sign_ed25519.inc"
 #include "_crypto-test_kem_sntrup761.inc"
 #include "_crypto-test_dh_x25519.inc"
@@ -537,6 +538,7 @@ int main(int argc, char **argv) {
     test_sort_uint32();
     test_hash_sha256();
     test_hash_sha512();
+    test_xof_shake();
     test_sign_ed25519();
     test_kem_sntrup761();
     test_dh_x25519();

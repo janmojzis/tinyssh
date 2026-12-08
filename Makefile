@@ -24,7 +24,8 @@ OBJLIB=blocking.o buf.o byte.o channel.o channel_drop.o channel_fork.o \
  crypto_onetimeauth_poly1305_lib1305.o crypto_onetimeauth_poly1305_tinyssh.o \
  crypto_scalarmult_curve25519.o crypto_sign_ed25519_lib25519.o \
  crypto_sign_ed25519_tinyssh.o crypto_sort_uint32.o crypto_stream_chacha20.o \
- crypto_verify_16.o crypto_verify_32.o die.o dropuidgid.o e.o env.o fe.o \
+ crypto_verify_16.o crypto_verify_32.o \
+ crypto_xof_shake128.o crypto_xof_shake256.o die.o dropuidgid.o e.o env.o fe.o \
  fe25519.o ge25519.o getln.o global.o int16_optblocker.o int32_optblocker.o \
  int64_optblocker.o int8_optblocker.o iptostr.o load.o log.o loginshell.o \
  logsys.o main_tinysshd.o main_tinysshd_makekey.o main_tinysshd_printkey.o \
@@ -49,7 +50,8 @@ OBJALL=_tinysshd-speed.o blocking.o buf.o byte.o channel.o channel_drop.o \
  crypto_onetimeauth_poly1305_tinyssh.o crypto_scalarmult_curve25519.o \
  crypto_sign_ed25519_lib25519.o crypto_sign_ed25519_tinyssh.o \
  crypto_sort_uint32.o crypto_stream_chacha20.o crypto_verify_16.o \
- crypto_verify_32.o die.o dropuidgid.o e.o env.o fe.o fe25519.o ge25519.o \
+ crypto_verify_32.o crypto_xof_shake128.o crypto_xof_shake256.o \
+ die.o dropuidgid.o e.o env.o fe.o fe25519.o ge25519.o \
  getln.o global.o int16_optblocker.o int32_optblocker.o int64_optblocker.o \
  int8_optblocker.o iptostr.o load.o log.o loginshell.o logsys.o \
  main_tinysshd.o main_tinysshd_makekey.o main_tinysshd_printkey.o newenv.o \
@@ -207,6 +209,14 @@ crypto_verify_16.o: crypto_verify_16.c cryptoint/crypto_int16.h \
 crypto_verify_32.o: crypto_verify_32.c cryptoint/crypto_int16.h \
  crypto_verify_32.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_verify_32.c
+
+crypto_xof_shake128.o: crypto_xof_shake128.c cleanup.h \
+ cryptoint/crypto_uint64.h crypto_xof_shake128.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_xof_shake128.c
+
+crypto_xof_shake256.o: crypto_xof_shake256.c cleanup.h \
+ cryptoint/crypto_uint64.h crypto_xof_shake256.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_xof_shake256.c
 
 die.o: die.c global.h log.h die.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c die.c
