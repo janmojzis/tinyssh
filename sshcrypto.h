@@ -83,10 +83,10 @@ extern void sntrup761x25519_putkemkey(struct buf *, const unsigned char *);
 
 struct sshcrypto_key {
     const char *name;
-    int (*sign)(unsigned char *, unsigned long long *, const unsigned char *,
-                unsigned long long, const unsigned char *);
-    int (*sign_open)(unsigned char *, unsigned long long *,
-                     const unsigned char *, unsigned long long,
+    int (*sign)(unsigned char *, long long *, const unsigned char *,
+                long long, const unsigned char *);
+    int (*sign_open)(unsigned char *, long long *,
+                     const unsigned char *, long long,
                      const unsigned char *);
     int (*sign_keypair)(unsigned char *, unsigned char *);
     unsigned char sign_publickey[sshcrypto_sign_PUBLICKEYMAX];
@@ -107,8 +107,8 @@ struct sshcrypto_key {
 extern struct sshcrypto_key sshcrypto_keys[];
 
 extern const char *sshcrypto_key_name;
-extern int (*sshcrypto_sign)(unsigned char *, unsigned long long *,
-                             const unsigned char *, unsigned long long,
+extern int (*sshcrypto_sign)(unsigned char *, long long *,
+                             const unsigned char *, long long,
                              const unsigned char *);
 extern unsigned char *sshcrypto_sign_publickey;
 extern long long sshcrypto_sign_publickeybytes;

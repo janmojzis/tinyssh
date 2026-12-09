@@ -81,8 +81,8 @@ struct sshcrypto_key sshcrypto_keys[] = {
 };
 
 const char *sshcrypto_key_name = 0;
-int (*sshcrypto_sign)(unsigned char *, unsigned long long *,
-                      const unsigned char *, unsigned long long,
+int (*sshcrypto_sign)(unsigned char *, long long *,
+                      const unsigned char *, long long,
                       const unsigned char *) = 0;
 unsigned char *sshcrypto_sign_publickey = 0;
 long long sshcrypto_sign_publickeybytes = 0;

@@ -48,7 +48,7 @@ int subprocess_sign(unsigned char *y, long long ylen, const char *keydir,
     if (pid == 0) {
         unsigned char sk[sshcrypto_sign_SECRETKEYMAX];
         unsigned char sm[sshcrypto_sign_MAX + sshcrypto_hash_MAX];
-        unsigned long long smlen;
+        long long smlen;
 
         close(fromchild[0]);
 

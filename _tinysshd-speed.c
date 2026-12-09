@@ -12,8 +12,8 @@ static unsigned char h[64];
 static unsigned char space[10240];
 static unsigned char m[51200];
 static unsigned char sm[51200];
-static unsigned long long smlen;
-static unsigned long long mlen;
+static long long smlen;
+static long long mlen;
 static const char *implementation, *version;
 
 static int flagtimeout;

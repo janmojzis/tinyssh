@@ -2,19 +2,20 @@
 #define crypto_sign_ed25519_H
 
 #include "haslib25519.h"
+
 #ifndef HASLIB25519
 
 #define crypto_sign_ed25519_tinyssh_SECRETKEYBYTES 64
 #define crypto_sign_ed25519_tinyssh_PUBLICKEYBYTES 32
 #define crypto_sign_ed25519_tinyssh_BYTES 64
-extern int crypto_sign_ed25519_tinyssh(unsigned char *, unsigned long long *,
+extern int crypto_sign_ed25519_tinyssh(unsigned char *, long long *,
                                        const unsigned char *,
-                                       unsigned long long,
+                                       long long,
                                        const unsigned char *);
 extern int crypto_sign_ed25519_tinyssh_open(unsigned char *,
-                                            unsigned long long *,
+                                            long long *,
                                             const unsigned char *,
-                                            unsigned long long,
+                                            long long,
                                             const unsigned char *);
 extern int crypto_sign_ed25519_tinyssh_keypair(unsigned char *,
                                                unsigned char *);
@@ -39,14 +40,14 @@ extern int crypto_sign_ed25519_tinyssh_keypair(unsigned char *,
 #define crypto_sign_ed25519_lib25519_PUBLICKEYBYTES                            \
     lib25519_sign_ed25519_PUBLICKEYBYTES
 #define crypto_sign_ed25519_lib25519_BYTES lib25519_sign_ed25519_BYTES
-extern int crypto_sign_ed25519_lib25519(unsigned char *, unsigned long long *,
+extern int crypto_sign_ed25519_lib25519(unsigned char *, long long *,
                                         const unsigned char *,
-                                        unsigned long long,
+                                        long long,
                                         const unsigned char *);
 extern int crypto_sign_ed25519_lib25519_open(unsigned char *,
-                                             unsigned long long *,
+                                             long long *,
                                              const unsigned char *,
-                                             unsigned long long,
+                                             long long,
                                              const unsigned char *);
 extern int crypto_sign_ed25519_lib25519_keypair(unsigned char *,
                                                 unsigned char *);

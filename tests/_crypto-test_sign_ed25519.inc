@@ -1,4 +1,5 @@
 /* ----- sign/ed25519, derived from supercop/crypto_sign/try.c */
+#include <limits.h>
 
 /*
 derived from djb work from lib25519/libntruprime
@@ -45,11 +46,11 @@ static const unsigned char sign_ed25519_badpk[][32] = {
 static const unsigned char sign_ed25519_badpk_sm[64] = {0x01};
 
 static int (*crypto_sign_keypair)(unsigned char *, unsigned char *);
-static int (*crypto_sign)(unsigned char *, unsigned long long *,
-                          const unsigned char *, unsigned long long,
+static int (*crypto_sign)(unsigned char *, long long *,
+                          const unsigned char *, long long,
                           const unsigned char *);
-static int (*crypto_sign_open)(unsigned char *, unsigned long long *,
-                               const unsigned char *, unsigned long long,
+static int (*crypto_sign_open)(unsigned char *, long long *,
+                               const unsigned char *, long long,
                                const unsigned char *);
 #define crypto_sign_SECRETKEYBYTES crypto_sign_ed25519_SECRETKEYBYTES
 #define crypto_sign_PUBLICKEYBYTES crypto_sign_ed25519_PUBLICKEYBYTES
@@ -87,16 +88,26 @@ static void test_sign_ed25519_impl(long long impl) {
     unsigned char *m2 = test_sign_ed25519_m2;
     unsigned char *c2 = test_sign_ed25519_c2;
     unsigned char *t2 = test_sign_ed25519_t2;
-    unsigned long long plen = crypto_sign_PUBLICKEYBYTES;
-    unsigned long long slen = crypto_sign_SECRETKEYBYTES;
-    unsigned long long mlen;
-    unsigned long long clen;
-    unsigned long long tlen;
+    long long plen = crypto_sign_PUBLICKEYBYTES;
+    long long slen = crypto_sign_SECRETKEYBYTES;
+    long long mlen;
+    long long clen;
+    long long tlen;
 
     if (targetn && atol(targetn) != impl) return;
     crypto_sign_keypair = crypto_sign_ed25519_keypair;
     crypto_sign = crypto_sign_ed25519;
     crypto_sign_open = crypto_sign_ed25519_open;
+
+    clen = 1;
+    if (crypto_sign(c, &clen, m, -1, s) != -1 || clen != 0)
+        fail("failure: crypto_sign accepted a negative length\n");
+    clen = 1;
+    if (crypto_sign(c, &clen, m, LLONG_MAX, s) != -1 || clen != 0)
+        fail("failure: crypto_sign accepted an overflowing length\n");
+    tlen = 1;
+    if (crypto_sign_open(t, &tlen, c, -1, p) != -1 || tlen != 0)
+        fail("failure: crypto_sign_open accepted a negative length\n");
 
     for (unsigned long long i = 0; i < sizeof sign_ed25519_badpk / 32; ++i) {
         memcpy(p, sign_ed25519_badpk[i], plen);
@@ -106,6 +117,8 @@ static void test_sign_ed25519_impl(long long impl) {
             fail("failure: crypto_sign_open accepts non-canonical public key "
                  "%llu\n",
                  i);
+        else if (tlen != 0)
+            fail("failure: crypto_sign_open left a nonzero length on error\n");
     }
 
     for (long long checksumbig = 0; checksumbig < 2; ++checksumbig) {

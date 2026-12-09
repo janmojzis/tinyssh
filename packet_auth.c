@@ -36,8 +36,8 @@ int packet_auth(struct buf *b, struct buf *b2, int flagnoneauth) {
     long long pos, i, count, sign_bytes = 0;
     crypto_uint32 len;
     const char *pkname;
-    int (*sign_open)(unsigned char *, unsigned long long *,
-                     const unsigned char *, unsigned long long,
+    int (*sign_open)(unsigned char *, long long *,
+                     const unsigned char *, long long,
                      const unsigned char *) = 0;
     int (*parsesignpk)(unsigned char *, const unsigned char *, long long) = 0;
     int (*parsesignature)(unsigned char *, const unsigned char *, long long) =
@@ -46,7 +46,7 @@ int packet_auth(struct buf *b, struct buf *b2, int flagnoneauth) {
     void (*putsignpkbase64)(struct buf *, const unsigned char *) = 0;
     unsigned char pk[sshcrypto_sign_PUBLICKEYMAX];
     unsigned char sig[sshcrypto_sign_MAX];
-    unsigned long long smlen;
+    long long smlen;
 
     buf_purge(b);
 

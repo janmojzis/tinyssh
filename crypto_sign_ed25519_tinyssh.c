@@ -3,6 +3,8 @@
 #include "haslib25519.h"
 #ifndef HASLIB25519
 
+#include <limits.h>
+
 #include "randombytes.h"
 #include "cleanup.h"
 #include "crypto_hash_sha512.h"
@@ -10,13 +12,16 @@
 #include "ge25519.h"
 #include "sc25519.h"
 
-int crypto_sign_ed25519_tinyssh(unsigned char *sm, unsigned long long *smlen,
-                                const unsigned char *m, unsigned long long n,
+int crypto_sign_ed25519_tinyssh(unsigned char *sm, long long *smlen,
+                                const unsigned char *m, long long n,
                                 const unsigned char *skorig) {
 
     long long i;
     unsigned char nonce[64], hram[64], sk[96], pk[32];
     ge25519 R;
+
+    *smlen = 0;
+    if (n < 0 || n > LLONG_MAX - crypto_sign_ed25519_BYTES) return -1;
 
     /* copy public key*/
     for (i = 31; i >= 0; --i) pk[i] = skorig[i + 32];
@@ -30,7 +35,7 @@ int crypto_sign_ed25519_tinyssh(unsigned char *sm, unsigned long long *smlen,
     crypto_hash_sha512(sk + 32, sk + 32, 64);
 
     /* copy m to sm, copy secret key */
-    *smlen = n + 64;
+    *smlen = n + crypto_sign_ed25519_BYTES;
     for (i = n - 1; i >= 0; --i) sm[i + 64] = m[i];
     for (i = 31; i >= 0; --i) sm[i + 32] = sk[i + 32];
 
@@ -61,16 +66,19 @@ int crypto_sign_ed25519_tinyssh(unsigned char *sm, unsigned long long *smlen,
     return 0;
 }
 
-int crypto_sign_ed25519_tinyssh_open(unsigned char *m, unsigned long long *mlen,
+int crypto_sign_ed25519_tinyssh_open(unsigned char *m, long long *mlen,
                                      const unsigned char *sm,
-                                     unsigned long long n,
+                                     long long n,
                                      const unsigned char *pk) {
 
-    unsigned long long i;
+    long long i;
     long long j;
     unsigned char pkcopy[32], rcopy[32], scopy[64], hram[64], rcheck[32];
     ge25519 R, S, A;
     int ret = -1;
+
+    *mlen = 0;
+    if (n < 0) return -1;
 
     /* check input */
     if (n < 64) goto fail;
