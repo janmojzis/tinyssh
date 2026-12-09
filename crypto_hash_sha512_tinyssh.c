@@ -46,7 +46,7 @@ static const crypto_uint64 K[80] = {
     0x431d67c49c100d4cULL, 0x4cc5d4becb3e42b6ULL, 0x597f299cfc657e2aULL,
     0x5fcb6fab3ad6faecULL, 0x6c44198c4a475817ULL};
 
-static void blocks(crypto_uint64 *z, const unsigned char *m, crypto_uint64 n) {
+static void blocks(crypto_uint64 *z, const unsigned char *m, long long n) {
 
     crypto_uint64 b[8], a[8], w[80], t;
     long long i, j;
@@ -77,33 +77,36 @@ static void blocks(crypto_uint64 *z, const unsigned char *m, crypto_uint64 n) {
     }
 }
 
-int crypto_hash_sha512_tinyssh(unsigned char *o, const unsigned char *m,
-                               unsigned long long n) {
+void crypto_hash_sha512_tinyssh(unsigned char *o, const unsigned char *m,
+                               long long n) {
 
-    unsigned long long i;
+    long long i;
     unsigned char x[256];
-    crypto_uint64 b = n;
+    crypto_uint64 b;
     crypto_uint64 h[8] = {0x6a09e667f3bcc908ULL, 0xbb67ae8584caa73bULL,
                           0x3c6ef372fe94f82bULL, 0xa54ff53a5f1d36f1ULL,
                           0x510e527fade682d1ULL, 0x9b05688c2b3e6c1fULL,
                           0x1f83d9abfb41bd6bULL, 0x5be0cd19137e2179ULL};
 
+    if (!m) return;
+    if (n < 0) return;
+
+    b = (crypto_uint64) n;
     blocks(h, m, n);
     m += n;
     n &= 127;
     m -= n;
 
-    for (i = 0; i < sizeof x; ++i) x[i] = 0;
+    for (i = 0; i < (long long) sizeof x; ++i) x[i] = 0;
     for (i = 0; i < n; ++i) x[i] = m[i];
     x[n] = 128;
 
     n = 256 - 128 * (n < 112);
-    x[n - 9] = b >> 61;
+    x[n - 9] = (unsigned char) (b >> 61);
     crypto_uint64_store_bigendian(x + n - 8, b << 3);
     blocks(h, x, n);
 
     for (i = 0; i < 8; ++i) crypto_uint64_store_bigendian(o + 8 * i, h[i]);
-    return 0;
 }
 
 #endif

@@ -28,7 +28,7 @@ static const crypto_uint32 K[64] = {
     0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2};
 
 static void blocks(crypto_uint32 *z, const unsigned char *m,
-                   unsigned long long n) {
+                   long long n) {
 
     crypto_uint32 b[8], a[8], w[64], t;
     long long i, j;
@@ -59,21 +59,24 @@ static void blocks(crypto_uint32 *z, const unsigned char *m,
     }
 }
 
-int crypto_hash_sha256_tinyssh(unsigned char *o, const unsigned char *m,
-                               unsigned long long n) {
+void crypto_hash_sha256_tinyssh(unsigned char *o, const unsigned char *m,
+                               long long n) {
 
-    unsigned long long i;
+    long long i;
     unsigned char x[128];
-    unsigned long long b = n;
+    crypto_uint64 b;
     crypto_uint32 h[8] = {0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
                           0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
 
+    if (!m) return;
+    if (n < 0) return;
+    b = (crypto_uint64) n;
     blocks(h, m, n);
     m += n;
     n &= 63;
     m -= n;
 
-    for (i = 0; i < sizeof x; ++i) x[i] = 0;
+    for (i = 0; i < (long long) sizeof x; ++i) x[i] = 0;
     for (i = 0; i < n; ++i) x[i] = m[i];
     x[n] = 128;
 
@@ -83,5 +86,4 @@ int crypto_hash_sha256_tinyssh(unsigned char *o, const unsigned char *m,
     blocks(h, x, n);
 
     for (i = 0; i < 8; ++i) crypto_uint32_store_bigendian(o + 4 * i, h[i]);
-    return 0;
 }

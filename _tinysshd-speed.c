@@ -52,7 +52,7 @@ int main(void) {
     flagtimeout = 0;
     count = 0;
     while (!flagtimeout) {
-        if (crypto_hash_sha512(h, space, sizeof space) != 0) return 111;
+        crypto_hash_sha512(h, space, sizeof space);
         ++count;
     }
     printf("crypto_hash_sha512: %lld MB/s (%s, %s)\n", count / 100,
@@ -73,7 +73,7 @@ int main(void) {
     flagtimeout = 0;
     count = 0;
     while (!flagtimeout) {
-        if (crypto_hash_sha256(h, space, sizeof space) != 0) return 111;
+        crypto_hash_sha256(h, space, sizeof space);
         ++count;
     }
     printf("crypto_hash_sha256: %lld MB/s (%s, %s)\n", count / 100,

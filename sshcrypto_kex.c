@@ -97,8 +97,7 @@ int (*sshcrypto_enc)(unsigned char *, unsigned char *,
 long long sshcrypto_kem_publickeybytes = 0;
 long long sshcrypto_kem_ciphertextbytes = 0;
 long long sshcrypto_kem_bytes = 0;
-int (*sshcrypto_hash)(unsigned char *, const unsigned char *,
-                      unsigned long long) = 0;
+void (*sshcrypto_hash)(unsigned char *, const unsigned char *, long long) = 0;
 long long sshcrypto_hash_bytes = 0;
 void (*sshcrypto_buf_putkemkey)(struct buf *, const unsigned char *) = 0;
 

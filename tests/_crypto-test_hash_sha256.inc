@@ -22,8 +22,8 @@ static const char *hash_sha256_checksums[] = {
     "55ff5e29282c4d7d192a20b427c000ec121fcda33dd96d53aa8857e3f2dd1469",
 };
 
-static int (*crypto_hash)(unsigned char *, const unsigned char *,
-                          unsigned long long);
+static void (*crypto_hash)(unsigned char *, const unsigned char *,
+                           long long);
 #define crypto_hash_BYTES crypto_hash_sha256_BYTES
 
 static void *storage_hash_sha256_h;
@@ -43,6 +43,9 @@ static void test_hash_sha256_impl(long long impl) {
     long long hlen = crypto_hash_BYTES;
     long long mlen;
 
+    if (targeti && strcmp(targeti, ".") &&
+        strcmp(targeti, crypto_hash_sha256_IMPLEMENTATION))
+        return;
     if (targetn && atol(targetn) != impl) return;
     crypto_hash = crypto_hash_sha256;
 

@@ -22,8 +22,8 @@ static const char *hash_sha512_checksums[] = {
     "c1e322b7cbfc941260c5508967ba05bce22eeee94d425e708b7c3301ea1d5e2e",
 };
 
-static int (*crypto_hash)(unsigned char *, const unsigned char *,
-                          unsigned long long);
+static void (*crypto_hash)(unsigned char *, const unsigned char *,
+                           long long);
 #define crypto_hash_BYTES crypto_hash_sha512_BYTES
 
 static void *storage_hash_sha512_h;
@@ -43,6 +43,9 @@ static void test_hash_sha512_impl(long long impl) {
     long long hlen = crypto_hash_BYTES;
     long long mlen;
 
+    if (targeti && strcmp(targeti, ".") &&
+        strcmp(targeti, crypto_hash_sha512_IMPLEMENTATION))
+        return;
     if (targetn && atol(targetn) != impl) return;
     crypto_hash = crypto_hash_sha512;
 

@@ -26,7 +26,7 @@ struct sshcrypto_kex {
     long long kem_publickeybytes;
     long long kem_ciphertextbytes;
     long long kem_bytes;
-    int (*hash)(unsigned char *, const unsigned char *, unsigned long long);
+    void (*hash)(unsigned char *, const unsigned char *, long long);
     long long hash_bytes;
     void (*buf_putkemkey)(struct buf *, const unsigned char *);
     unsigned int cryptotype;
@@ -48,8 +48,8 @@ extern int (*sshcrypto_enc)(unsigned char *, unsigned char *,
 extern long long sshcrypto_kem_publickeybytes;
 extern long long sshcrypto_kem_ciphertextbytes;
 extern long long sshcrypto_kem_bytes;
-extern int (*sshcrypto_hash)(unsigned char *, const unsigned char *,
-                             unsigned long long);
+extern void (*sshcrypto_hash)(unsigned char *, const unsigned char *,
+                              long long);
 extern long long sshcrypto_hash_bytes;
 extern void (*sshcrypto_buf_putkemkey)(struct buf *, const unsigned char *);
 
