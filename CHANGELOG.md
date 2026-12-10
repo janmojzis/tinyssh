@@ -1,4 +1,7 @@
 ### UNRELEASED
+- Added support for `ssh-mldsa87-p384` composite signatures, which combine ML-DSA-87 and ECDSA over NIST P-384.
+
+Other:
 - Makefile: suppress deprecated declaration warnings on macOS
 - global: zero-initialize the global scratch buffers
 - crypto_hash_sha*: update API (align with lib25519)

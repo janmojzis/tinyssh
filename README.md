@@ -12,14 +12,14 @@ Starting with version 20260906, TinySSH rejects all client-supplied environment 
 
 ### Supported SSH algorithms ###
 
-Since version 20261101, TinySSH supports the following SSHv2 algorithms:
+TinySSH supports the following SSHv2 algorithms:
 
 | OpenSSH option | Algorithms |
 | --- | --- |
 | KexAlgorithms | `curve25519-sha256`, `curve25519-sha256@libssh.org`, `sntrup761x25519-sha512@openssh.com`, `sntrup761x25519-sha512` |
 | Ciphers | `chacha20-poly1305@openssh.com` |
 | MACs | `hmac-sha2-256` (advertised for protocol compatibility; authentication is provided by the `chacha20-poly1305@openssh.com` AEAD cipher) |
-| HostKeyAlgorithms | `ssh-ed25519` |
+| HostKeyAlgorithms | `ssh-ed25519`, `ssh-mldsa87-p384` |
 
 TinySSH also supports the OpenSSH strict key-exchange extension `kex-strict-s-v00@openssh.com`.
 

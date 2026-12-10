@@ -508,7 +508,10 @@ static void test_unhex(unsigned char *out, const char *hex, size_t len) {
 #include "_crypto-test_hash_sha384.inc"
 #include "_crypto-test_xof_shake.inc"
 #include "_crypto-test_sign_ed25519.inc"
+#include "_crypto-test_sign_mldsa87.inc"
+#include "_crypto-test_sign_mldsa87raw.inc"
 #include "_crypto-test_sign_nistp384.inc"
+#include "_crypto-test_sign_mldsa87_p384.inc"
 #include "_crypto-test_kem_sntrup761.inc"
 #include "_crypto-test_dh_x25519.inc"
 #include "_crypto-test_dh_nistp384.inc"
@@ -516,8 +519,20 @@ static void test_unhex(unsigned char *out, const char *hex, size_t len) {
 
 /* ----- top level */
 
+static int write_mldsa87_p384_publickey(void) {
+    unsigned char pk[sshcrypto_MLDSA87_P384_PUBLICKEYBYTES];
+    unsigned char sk[sshcrypto_MLDSA87_P384_SECRETKEYBYTES];
+
+    knownrandombytes_clear();
+    if (mldsa87_p384_keypair(pk, sk) != 0) return 111;
+    if (fwrite(pk, 1, sizeof pk, stdout) != sizeof pk) return 111;
+    return fflush(stdout) == 0 ? 0 : 111;
+}
+
 int main(int argc, char **argv) {
-    (void) argc;
+    if (argc == 2 && strcmp(argv[1], "mldsa87-p384-publickey") == 0)
+        return write_mldsa87_p384_publickey();
+
     valgrind_init();
     if (valgrind) limits();
 
@@ -556,7 +571,9 @@ int main(int argc, char **argv) {
     test_hash_sha384();
     test_xof_shake();
     test_sign_ed25519();
+    test_sign_mldsa87raw();
     test_sign_nistp384();
+    test_sign_mldsa87_p384();
     test_kem_sntrup761();
     test_dh_x25519();
     test_dh_nistp384();

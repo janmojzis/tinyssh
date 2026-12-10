@@ -58,16 +58,16 @@ done
 
 rm -rf keydir
 ./tinysshd-makekey keydir
-rm -f keydir/nistp256ecdsa.pk
+rm -f keydir/mldsa87-p384.pk
 
 for i in o O; do
   for j in s S; do
     for k in p P; do
-      echo "--- tinysshd recognizes -${i}${j}${k}, ecdsa-sha2-nistp256 key missing"
+      echo "--- tinysshd recognizes -${i}${j}${k}, ssh-mldsa87-p384 key missing"
       echo
       ./_tinysshd-printkex ./tinysshd "-${i}${j}${k}" keydir
       echo
-      echo "--- tinysshd recognizes -${i} -${j} -${k}, ecdsa-sha2-nistp256 key missing"
+      echo "--- tinysshd recognizes -${i} -${j} -${k}, ssh-mldsa87-p384 key missing"
       echo
       ./_tinysshd-printkex ./tinysshd "-${i}" "-${j}" "-${k}" keydir
       echo
