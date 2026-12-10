@@ -14,6 +14,15 @@ void byte_copy(void *yv, long long ylen, const void *xv) {
     for (i = 0; i < ylen; ++i) y[i] = x[i];
 }
 
+void byte_copyr(void *yv, long long ylen, const void *xv) {
+
+    long long i;
+    const char *x = (const char *) xv;
+    char *y = (char *) yv;
+
+    for (i = ylen - 1; i >= 0; --i) y[i] = x[i];
+}
+
 int byte_isequal(const void *yv, long long ylen, const void *xv) {
 
     long long i;

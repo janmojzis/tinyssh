@@ -5,6 +5,7 @@
 --- tinysshd-makekey creates key-directory
 
 keydirm/ed25519.pk
+keydirm/mldsa87-p384.pk
 0
 
 --- tinysshd-makekey fails when directory exists

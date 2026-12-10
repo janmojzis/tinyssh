@@ -1,8 +1,12 @@
 --- test-crypto sign
 sign_ed25519 offset 0
 sign_ed25519 offset 1
+sign_mldsa87raw offset 0
+sign_mldsa87raw offset 1
 sign_nistp384 offset 0
 sign_nistp384 offset 1
+sign_mldsa87-p384 offset 0
+sign_mldsa87-p384 offset 1
 all tests succeeded
 0
 

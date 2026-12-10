@@ -120,8 +120,6 @@ static int run(const struct offer *o, enum result expected, int expected_guess,
 /* packet of type 'type' received between SSH_MSG_KEXDH_INIT and SSH_MSG_NEWKEYS */
 static int runkexdh(const char *keydir, const struct offer *o,
                     crypto_uint8 type, int trailing, enum result expected) {
-    unsigned char space1[2048];
-    unsigned char space2[2048];
     struct buf b1, b2;
     int status;
     pid_t pid = fork();
@@ -133,8 +131,8 @@ static int runkexdh(const char *keydir, const struct offer *o,
         if (fd == -1 || dup2(fd, 1) == -1) _exit(100);
         global_init();
         enablealgorithms();
-        buf_init(&b1, space1, sizeof space1);
-        buf_init(&b2, space2, sizeof space2);
+        buf_init(&b1, global_bspace1, sizeof global_bspace1);
+        buf_init(&b2, global_bspace2, sizeof global_bspace2);
         makeoffer(&b1, o);
         if (!packet_kex_receive()) _exit(100);
 
@@ -270,6 +268,10 @@ int main(int argc, char **argv) {
     if (!runkexdh(argv[1], &valid, SSH_MSG_NEWKEYS, 1, RESULT_FATAL))
         ok = 0;
     if (!runkexdh(argv[1], &o, SSH_MSG_NEWKEYS, 1, RESULT_FATAL)) ok = 0;
+
+    o = valid;
+    o.key = sshcrypto_MLDSA87_P384_NAME;
+    if (!runkexdh(argv[1], &o, SSH_MSG_NEWKEYS, 0, RESULT_OK)) ok = 0;
 
     return ok ? 0 : 111;
 }
