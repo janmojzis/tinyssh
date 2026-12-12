@@ -2,6 +2,11 @@
 #include <unistd.h>
 #include "sig.h"
 #include "crypto.h"
+#include "crypto_dh_nistp384.h"
+#include "crypto_hash_sha384.h"
+#include "crypto_sign_nistp384.h"
+#include "crypto_verify_48.h"
+#include "crypto_verify_96.h"
 
 static unsigned char sk[2560];
 static unsigned char pk[2560];
@@ -12,13 +17,15 @@ static unsigned char h[64];
 static unsigned char space[10240];
 static unsigned char m[51200];
 static unsigned char sm[51200];
+static unsigned char verify_input[2 * crypto_verify_96_BYTES];
 static long long smlen;
 static long long mlen;
 static const char *implementation, *version;
 
-static int flagtimeout;
+static volatile sig_atomic_t flagtimeout;
 static void timeout(int x) {
-    flagtimeout = x = 1;
+    (void) x;
+    flagtimeout = 1;
 }
 
 int main(void) {
@@ -57,6 +64,17 @@ int main(void) {
     }
     printf("crypto_hash_sha512: %lld MB/s (%s, %s)\n", count / 100,
            implementation, version);
+
+    /* sha384 test */
+    flagtimeout = 0;
+    count = 0;
+    alarm(1);
+    while (!flagtimeout) {
+        crypto_hash_sha384(h, space, sizeof space);
+        ++count;
+    }
+    printf("crypto_hash_sha384: %lld MB/s (%s, %s)\n", count / 100,
+           crypto_hash_sha384_IMPLEMENTATION, crypto_hash_sha384_VERSION);
 
 #ifdef crypto_hash_sha256_IMPLEMENTATION
     implementation = crypto_hash_sha256_IMPLEMENTATION;
@@ -190,6 +208,70 @@ int main(void) {
     }
     printf("crypto_sign_ed25519_open: %lld sigs/s (%s, %s)\n", count,
            implementation, version);
+
+    /* nistp384 uses the same keypair function for DH and signing */
+    flagtimeout = 0;
+    count = 0;
+    alarm(1);
+    while (!flagtimeout) {
+        if (crypto_sign_nistp384_keypair(pk, sk) != 0) return 111;
+        ++count;
+    }
+    printf("nistp384_keypair: %lld keypairs/s (tinyssh, -)\n", count);
+
+    flagtimeout = 0;
+    count = 0;
+    alarm(1);
+    while (!flagtimeout) {
+        if (crypto_dh_nistp384(k, pk, sk) != 0) return 111;
+        ++count;
+    }
+    printf("crypto_dh_nistp384: %lld dh/s (tinyssh, -)\n", count);
+
+    flagtimeout = 0;
+    count = 0;
+    alarm(1);
+    while (!flagtimeout) {
+        if (crypto_sign_nistp384(
+                sm, &smlen, m, sizeof sm - crypto_sign_nistp384_BYTES, sk) != 0)
+            return 111;
+        ++count;
+    }
+    printf("crypto_sign_nistp384: %lld sigs/s (tinyssh, -)\n", count);
+
+    flagtimeout = 0;
+    count = 0;
+    alarm(1);
+    while (!flagtimeout) {
+        if (crypto_sign_nistp384_open(m, &mlen, sm, smlen, pk) != 0) return 111;
+        ++count;
+    }
+    printf("crypto_sign_nistp384_open: %lld sigs/s (tinyssh, -)\n", count);
+
+    /* compare equal buffers */
+    flagtimeout = 0;
+    count = 0;
+    alarm(1);
+    while (!flagtimeout) {
+        if (crypto_verify_48(verify_input,
+                             verify_input + crypto_verify_48_BYTES) != 0)
+            return 111;
+        ++count;
+    }
+    printf("crypto_verify_48: %lld comparisons/s (%s, %s)\n", count,
+           crypto_verify_48_IMPLEMENTATION, crypto_verify_48_VERSION);
+
+    flagtimeout = 0;
+    count = 0;
+    alarm(1);
+    while (!flagtimeout) {
+        if (crypto_verify_96(verify_input,
+                             verify_input + crypto_verify_96_BYTES) != 0)
+            return 111;
+        ++count;
+    }
+    printf("crypto_verify_96: %lld comparisons/s (%s, %s)\n", count,
+           crypto_verify_96_IMPLEMENTATION, crypto_verify_96_VERSION);
 
 #ifdef crypto_kem_sntrup4591761_IMPLEMENTATION
     alarm(1);

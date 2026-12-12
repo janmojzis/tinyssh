@@ -3,6 +3,10 @@ verify_16 offset 0
 verify_16 offset 1
 verify_32 offset 0
 verify_32 offset 1
+verify_48 offset 0
+verify_48 offset 1
+verify_96 offset 0
+verify_96 offset 1
 all tests succeeded
 0
 

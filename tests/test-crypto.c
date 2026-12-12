@@ -490,15 +490,28 @@ void endianness(unsigned char *e, unsigned long long words,
     }
 }
 
+static void test_unhex(unsigned char *out, const char *hex, size_t len) {
+    for (size_t i = 0; i < len; ++i) {
+        unsigned char hi = hex[2 * i], lo = hex[2 * i + 1];
+        out[i] = 16 * (hi <= '9' ? hi - '0' : hi - 'a' + 10) +
+                 (lo <= '9' ? lo - '0' : lo - 'a' + 10);
+    }
+}
+
 #include "_crypto-test_verify_16.inc"
 #include "_crypto-test_verify_32.inc"
+#include "_crypto-test_verify_48.inc"
+#include "_crypto-test_verify_96.inc"
 #include "_crypto-test_sort_uint32.inc"
 #include "_crypto-test_hash_sha256.inc"
 #include "_crypto-test_hash_sha512.inc"
+#include "_crypto-test_hash_sha384.inc"
 #include "_crypto-test_xof_shake.inc"
 #include "_crypto-test_sign_ed25519.inc"
+#include "_crypto-test_sign_nistp384.inc"
 #include "_crypto-test_kem_sntrup761.inc"
 #include "_crypto-test_dh_x25519.inc"
+#include "_crypto-test_dh_nistp384.inc"
 #include "_crypto-test_onetimeauth_poly1305.inc"
 
 /* ----- top level */
@@ -535,13 +548,18 @@ int main(int argc, char **argv) {
 
     test_verify_16();
     test_verify_32();
+    test_verify_48();
+    test_verify_96();
     test_sort_uint32();
     test_hash_sha256();
     test_hash_sha512();
+    test_hash_sha384();
     test_xof_shake();
     test_sign_ed25519();
+    test_sign_nistp384();
     test_kem_sntrup761();
     test_dh_x25519();
+    test_dh_nistp384();
     test_onetimeauth_poly1305();
 
     if (!ok) {

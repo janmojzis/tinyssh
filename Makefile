@@ -39,7 +39,8 @@ OBJLIB=blocking.o buf.o byte.o channel.o channel_drop.o channel_fork.o \
  sshcrypto_kex.o sshcrypto_kex_curve25519.o sshcrypto_kex_sntrup761x25519.o \
  sshcrypto_key.o sshcrypto_key_ed25519.o str.o stringparser.o \
  subprocess_auth.o subprocess_sign.o trymlock.o uint16_optblocker.o \
- uint32_optblocker.o uint64_optblocker.o uint8_optblocker.o writeall.o
+ uint32_optblocker.o uint64_optblocker.o uint8_optblocker.o writeall.o \
+ crypto_hash_sha384.o crypto_verify_48.o crypto_verify_96.o fep384.o gep384.o nistp384.o scp384.o
 
 OBJALL=_tinysshd-speed.o blocking.o buf.o byte.o channel.o channel_drop.o \
  channel_fork.o channel_forkpty.o channel_subsystem.o cleanup.o coe.o \
@@ -66,7 +67,8 @@ OBJALL=_tinysshd-speed.o blocking.o buf.o byte.o channel.o channel_drop.o \
  sshcrypto_kex_sntrup761x25519.o sshcrypto_key.o sshcrypto_key_ed25519.o str.o \
  stringparser.o subprocess_auth.o subprocess_sign.o tinysshd.o trymlock.o \
  uint16_optblocker.o uint32_optblocker.o uint64_optblocker.o \
- uint8_optblocker.o writeall.o
+ uint8_optblocker.o writeall.o \
+ crypto_hash_sha384.o crypto_verify_48.o crypto_verify_96.o fep384.o gep384.o nistp384.o scp384.o
 
 AUTOHEADERS=hasclosefrom.h haslib1305.h haslib25519.h haslibntruprime.h \
  haslibrandombytes.h haslibutilh.h haslimits.h haslogintty.h hasmlock.h \
@@ -87,7 +89,9 @@ _tinysshd-speed.o: _tinysshd-speed.c sig.h crypto.h cryptoint/crypto_int16.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
- crypto_sort_uint32.h crypto_stream_chacha20.h
+ crypto_sort_uint32.h crypto_stream_chacha20.h crypto_dh_nistp384.h \
+ nistp384.h crypto_hash_sha384.h crypto_sign_nistp384.h \
+ crypto_verify_48.h crypto_verify_96.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-speed.c
 
 blocking.o: blocking.c blocking.h
@@ -141,6 +145,10 @@ crypto_dh_x25519.o: crypto_dh_x25519.c crypto_dh_x25519.h haslib25519.h \
 crypto_hash_sha256.o: crypto_hash_sha256.c cryptoint/crypto_uint32.h \
  cryptoint/crypto_uint64.h crypto_hash_sha256.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_hash_sha256.c
+
+crypto_hash_sha384.o: crypto_hash_sha384.c cleanup.h crypto_hash_sha384.h \
+ cryptoint/crypto_uint64.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_hash_sha384.c
 
 crypto_hash_sha512_lib25519.o: crypto_hash_sha512_lib25519.c \
  haslib25519.h
@@ -210,6 +218,14 @@ crypto_verify_32.o: crypto_verify_32.c cryptoint/crypto_int16.h \
  crypto_verify_32.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_verify_32.c
 
+crypto_verify_48.o: crypto_verify_48.c cryptoint/crypto_int16.h \
+ crypto_verify_48.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_verify_48.c
+
+crypto_verify_96.o: crypto_verify_96.c cryptoint/crypto_int16.h \
+ crypto_verify_96.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_verify_96.c
+
 crypto_xof_shake128.o: crypto_xof_shake128.c cleanup.h \
  cryptoint/crypto_uint64.h crypto_xof_shake128.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_xof_shake128.c
@@ -237,9 +253,17 @@ fe25519.o: fe25519.c crypto_verify_32.h cleanup.h fe.h \
  cryptoint/crypto_uint32.h cryptoint/crypto_uint64.h fe25519.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c fe25519.c
 
+fep384.o: fep384.c fep384.h cryptoint/crypto_uint32.h \
+ cryptoint/crypto_uint64.h cryptoint/crypto_int64.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c fep384.c
+
 ge25519.o: ge25519.c fe25519.h fe.h cryptoint/crypto_uint32.h \
  cryptoint/crypto_uint64.h cleanup.h crypto_verify_32.h ge25519.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c ge25519.c
+
+gep384.o: gep384.c cleanup.h fep384.h cryptoint/crypto_uint32.h \
+ cryptoint/crypto_uint64.h gep384.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c gep384.c
 
 getln.o: getln.c e.h getln.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c getln.c
@@ -336,6 +360,11 @@ main_tinysshd_printkey.o: main_tinysshd_printkey.c e.h load.h sshcrypto.h \
 newenv.o: newenv.c e.h byte.h str.h purge.h cleanup.h bug.h global.h \
  log.h env.h trymlock.h newenv.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c newenv.c
+
+nistp384.o: nistp384.c cleanup.h crypto_declassify.h hasvalgrind.h \
+ crypto_hash_sha384.h crypto_verify_48.h crypto_verify_96.h gep384.h fep384.h cryptoint/crypto_uint32.h \
+ cryptoint/crypto_uint64.h nistp384.h randombytes.h haslibrandombytes.h scp384.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c nistp384.c
 
 numtostr.o: numtostr.c numtostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c numtostr.c
@@ -593,6 +622,10 @@ savesync.o: savesync.c open.h savesync.h writeall.h
 sc25519.o: sc25519.c cryptoint/crypto_int64.h cryptoint/crypto_uint32.h \
  cryptoint/crypto_uint64.h cleanup.h sc25519.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c sc25519.c
+
+scp384.o: scp384.c cleanup.h scp384.h fep384.h cryptoint/crypto_uint32.h \
+ cryptoint/crypto_uint64.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c scp384.c
 
 sig.o: sig.c sig.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c sig.c

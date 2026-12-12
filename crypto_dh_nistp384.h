@@ -1,0 +1,12 @@
+#ifndef crypto_dh_nistp384_H
+#define crypto_dh_nistp384_H
+
+#include "nistp384.h"
+
+#define crypto_dh_nistp384 nistp384_dh
+#define crypto_dh_nistp384_keypair nistp384_keypair
+#define crypto_dh_nistp384_BYTES nistp384_dh_BYTES
+#define crypto_dh_nistp384_PUBLICKEYBYTES nistp384_dh_PUBLICKEYBYTES
+#define crypto_dh_nistp384_SECRETKEYBYTES nistp384_dh_SECRETKEYBYTES
+
+#endif

@@ -1,0 +1,13 @@
+#ifndef crypto_sign_nistp384_H
+#define crypto_sign_nistp384_H
+
+#include "nistp384.h"
+
+#define crypto_sign_nistp384_SECRETKEYBYTES nistp384_sign_SECRETKEYBYTES
+#define crypto_sign_nistp384_PUBLICKEYBYTES nistp384_sign_PUBLICKEYBYTES
+#define crypto_sign_nistp384_BYTES nistp384_sign_BYTES
+#define crypto_sign_nistp384_keypair nistp384_keypair
+#define crypto_sign_nistp384 nistp384_sign
+#define crypto_sign_nistp384_open nistp384_sign_open
+
+#endif
