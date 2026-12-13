@@ -26,5 +26,5 @@ int curve25519_enc(unsigned char *c, unsigned char *k,
 }
 
 void curve25519_putkemkey(struct buf *b, const unsigned char *x) {
-    buf_putsharedsecret(b, x, crypto_dh_x25519_BYTES);
+    buf_putmpint(b, x, crypto_dh_x25519_BYTES);
 }

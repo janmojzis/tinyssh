@@ -172,10 +172,10 @@ int buf_putstring_(const char *fn, unsigned long long line, struct buf *b,
 }
 
 /*
-Put SSH shared secret (bignum formated into wire format)
+Encode an unsigned integer as a nonnegative SSH mpint.
 */
-int buf_putsharedsecret_(const char *fn, unsigned long long line, struct buf *b,
-                         const unsigned char *x, long long len) {
+int buf_putmpint_(const char *fn, unsigned long long line, struct buf *b,
+                  const unsigned char *x, long long len) {
 
     long long pos;
 
@@ -188,7 +188,7 @@ int buf_putsharedsecret_(const char *fn, unsigned long long line, struct buf *b,
         buf_putnum32_(fn, line, b, len - pos + 1);
         buf_putnum8_(fn, line, b, 0);
     }
-    else { buf_putnum32_(fn, line, b, len - pos + 0); }
+    else { buf_putnum32_(fn, line, b, len - pos); }
     return buf_put_(fn, line, b, x + pos, len - pos);
 }
 

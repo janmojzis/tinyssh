@@ -41,8 +41,8 @@ extern int buf_putstringlen_(const char *, unsigned long long, struct buf *,
                              const unsigned char *, long long);
 extern int buf_putstring_(const char *, unsigned long long, struct buf *,
                           const char *);
-extern int buf_putsharedsecret_(const char *, unsigned long long, struct buf *,
-                                const unsigned char *, long long);
+extern int buf_putmpint_(const char *, unsigned long long, struct buf *,
+                         const unsigned char *, long long);
 extern int buf_putbase64_(const char *, unsigned long long, struct buf *,
                           const unsigned char *, long long);
 
@@ -61,8 +61,7 @@ extern int buf_putbase64_(const char *, unsigned long long, struct buf *,
 #define buf_putstringlen(a, b, cc)                                             \
     buf_putstringlen_(__FILE__, __LINE__, (a), (b), (cc))
 #define buf_putstring(a, b) buf_putstring_(__FILE__, __LINE__, (a), (b))
-#define buf_putsharedsecret(a, b, cc)                                          \
-    buf_putsharedsecret_(__FILE__, __LINE__, (a), (b), (cc))
+#define buf_putmpint(a, b, cc) buf_putmpint_(__FILE__, __LINE__, (a), (b), (cc))
 #define buf_putbase64(a, b, cc)                                                \
     buf_putbase64_(__FILE__, __LINE__, (a), (b), (cc))
 

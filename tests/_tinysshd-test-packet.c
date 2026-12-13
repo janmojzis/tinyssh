@@ -6,6 +6,7 @@ Public domain.
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <string.h>
 #include "buf.h"
 #include "crypto_uint32.h"
 #include "global.h"
@@ -52,6 +53,32 @@ static void prepare(const unsigned char *payload, long long payloadlen,
     packet.recvbuf.len = PACKET_ZEROBYTES;
     packet.recvbuf.len += putplain(0, payload, payloadlen, paddinglen);
     buf_purge(&out);
+}
+
+static int mpintvalid(void) {
+    static const struct {
+        unsigned char input[3];
+        long long len;
+        unsigned char encoded[7];
+        long long encodedlen;
+    } cases[] = {
+        {{0}, 0, {0, 0, 0, 0}, 4},
+        {{0, 0}, 2, {0, 0, 0, 0}, 4},
+        {{0, 0, 0x7f}, 3, {0, 0, 0, 1, 0x7f}, 5},
+        {{0x80}, 1, {0, 0, 0, 2, 0, 0x80}, 6},
+        {{0, 0, 0xff}, 3, {0, 0, 0, 2, 0, 0xff}, 6},
+        {{1, 0}, 2, {0, 0, 0, 2, 1, 0}, 6},
+        {{0x80, 0}, 2, {0, 0, 0, 3, 0, 0x80, 0}, 7},
+    };
+
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; ++i) {
+        buf_purge(&out);
+        buf_putmpint(&out, cases[i].input, cases[i].len);
+        if (out.len != cases[i].encodedlen ||
+            memcmp(out.buf, cases[i].encoded, out.len))
+            return 0;
+    }
+    return 1;
 }
 
 static int parservalid(void) {
@@ -228,6 +255,7 @@ int main(void) {
     global_init();
     buf_init(&out, outspace, sizeof outspace);
 
+    if (!mpintvalid()) ok = 0;
     if (!parservalid()) ok = 0;
     if (!mustfail(parseruint8short)) ok = 0;
     if (!mustfail(parseruint32short)) ok = 0;
