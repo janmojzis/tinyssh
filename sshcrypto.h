@@ -3,6 +3,8 @@
 
 #include "buf.h"
 #include "crypto.h"
+#include "crypto_sign_mldsa87raw.h"
+#include "crypto_sign_nistp384.h"
 
 /* crypto type */
 #define sshcrypto_TYPEOLDCRYPTO 0x1 /* oldcrypto removed */
@@ -10,7 +12,7 @@
     0x2 /* ssh-ed25519, curve25519-sha256@libssh.org,                          \
            chacha20-poly1305@openssh.com */
 #define sshcrypto_TYPEPQCRYPTO                                                 \
-    0x4 /* TODO, TODO, chacha20-poly1305@openssh.com */
+    0x4 /* ssh-mldsa87-p384, sntrup761x25519-sha512, chacha20-poly1305 */
 
 /* kex - kem + hash */
 #define sshcrypto_kem_PUBLICKEYMAX crypto_kem_sntrup761x25519_PUBLICKEYBYTES
@@ -71,15 +73,22 @@ extern void sntrup761x25519_putkemkey(struct buf *, const unsigned char *);
 #endif
 
 /* key - sign */
-#define sshcrypto_sign_PUBLICKEYMAX 32 /* space for ed25519 pk  */
-#define sshcrypto_sign_SECRETKEYMAX 64 /* space for ed25519 sk  */
-#define sshcrypto_sign_MAX 64          /* space for ed25519 sig */
+#define sshcrypto_MLDSA87_P384_NAME "ssh-mldsa87-p384"
+#define sshcrypto_MLDSA87_P384_PUBLICKEYBYTES                                \
+    (crypto_sign_mldsa87raw_PUBLICKEYBYTES + crypto_sign_nistp384_PUBLICKEYBYTES)
+#define sshcrypto_MLDSA87_P384_SECRETKEYBYTES                                \
+    (crypto_sign_mldsa87raw_SECRETKEYBYTES + crypto_sign_nistp384_SECRETKEYBYTES)
+#define sshcrypto_MLDSA87_P384_BYTES                                         \
+    (crypto_sign_mldsa87raw_BYTES + crypto_sign_nistp384_BYTES)
+#define sshcrypto_sign_PUBLICKEYMAX sshcrypto_MLDSA87_P384_PUBLICKEYBYTES
+#define sshcrypto_sign_SECRETKEYMAX sshcrypto_MLDSA87_P384_SECRETKEYBYTES
+#define sshcrypto_sign_MAX sshcrypto_MLDSA87_P384_BYTES
+#define sshcrypto_sign_NAMEMAX ((long long) sizeof sshcrypto_MLDSA87_P384_NAME)
 #define sshcrypto_sign_BASE64PUBLICKEYMAX                                      \
-    69 /* space for ed25519 in base64 + 0-terminator */
+    (4 * ((8 + sshcrypto_sign_NAMEMAX - 1 + sshcrypto_sign_PUBLICKEYMAX + 5 + 2) \
+          / 3) + 1)
 #define sshcrypto_sign_BASE64PUBLICKEYMIN                                      \
     69 /* space for ed25519 in base64 + 0-terminator */
-#define sshcrypto_sign_NAMEMAX                                                 \
-    12 /* space for string ssh-ed25519 + 0-terminator */
 
 struct sshcrypto_key {
     const char *name;
@@ -120,6 +129,23 @@ extern void (*sshcrypto_buf_putsignpk)(struct buf *, const unsigned char *);
 
 extern int sshcrypto_key_select(const unsigned char *, long long);
 extern void sshcrypto_key_put(struct buf *);
+
+/* sshcrypto_key_mldsa87_p384.c */
+extern int mldsa87_p384_keypair(unsigned char *, unsigned char *);
+/* Signing and opening accept disjoint buffers or identical pointers. */
+extern int mldsa87_p384_sign(unsigned char *, long long *,
+                               const unsigned char *, long long,
+                               const unsigned char *);
+extern int mldsa87_p384_open(unsigned char *, long long *,
+                               const unsigned char *, long long,
+                               const unsigned char *);
+extern void mldsa87_p384_putsignature(struct buf *, const unsigned char *);
+extern void mldsa87_p384_putsignpk(struct buf *, const unsigned char *);
+extern void mldsa87_p384_putsignpkbase64(struct buf *, const unsigned char *);
+extern int mldsa87_p384_parsesignature(unsigned char *, const unsigned char *,
+                                         long long);
+extern int mldsa87_p384_parsesignpk(unsigned char *, const unsigned char *,
+                                      long long);
 
 #ifdef crypto_sign_ed25519_BYTES
 /* sshcrypto_key_ed25519.c */

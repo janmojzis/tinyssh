@@ -15,15 +15,8 @@ echo
 echo $?
 echo
 
-(
-  echo 'ed25519.pk xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
-  echo 'nistp256ecdsa.pk xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
-) | (
-  while read name key
-  do
-    echo ${key} > "keydirp/${name}"
-  done
-)
+printf '%s\n' xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx > keydirp/ed25519.pk || exit 111
+./test-crypto mldsa87-p384-publickey > keydirp/mldsa87-p384.pk || exit 111
 
 echo '--- tinysshd-printkey prints keys'
 echo
@@ -31,7 +24,7 @@ echo
 echo $?
 echo
 
-mv keydirp/nistp256ecdsa.pk keydirp/nistp256ecdsa.pk.bk
+mv keydirp/mldsa87-p384.pk keydirp/mldsa87-p384.pk.bk || exit 111
 
 echo '--- tinysshd-printkey prints only ssh-ed25519 key'
 echo
@@ -39,10 +32,10 @@ echo
 echo $?
 echo
 
-mv keydirp/nistp256ecdsa.pk.bk keydirp/nistp256ecdsa.pk
+mv keydirp/mldsa87-p384.pk.bk keydirp/mldsa87-p384.pk || exit 111
 mv keydirp/ed25519.pk keydirp/ed25519.pk.bk
 
-echo '--- tinysshd-printkey prints only ecdsa-sha2-nistp256 key'
+echo '--- tinysshd-printkey prints only ssh-mldsa87-p384 key'
 echo
 ./tinysshd-printkey keydirp
 echo $?
