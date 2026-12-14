@@ -232,6 +232,11 @@ int subprocess_auth(const char *account, const char *keyname, const char *key) {
         /* the child must not outlive the caller's timeout */
         alarm(left);
 
+        if (setsid() == -1) {
+            log_w1("auth: unable to create a new session");
+            global_die(111);
+        }
+
         if (!account || !keyname || !key) bug_inval();
         if (sshcrypto_sign_BASE64PUBLICKEYMIN > str_len(key) + 1) bug_inval();
 

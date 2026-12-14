@@ -5,6 +5,7 @@
 - crypto_sign*: update API (align with lib25519)
 - buf: rename buf_putsharedsecret to buf_putmpint
 - main_tinysshd: deliver input accepted before channel close to the command (ANT-2026-0B06HF95)
+- subprocess_auth: run the authorized_keys helper in a session of its own (ANT-2026-1ZJ923EX)
 
 ### 20261101
 - Extracted portable `p_openpty()` and `p_login_tty()` helpers from PTY session setup.
