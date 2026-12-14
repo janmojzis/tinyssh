@@ -46,7 +46,8 @@ static void dbl(gep384 p, gep384 q) {
 
     fep384_mul2(t0, q[1]);  /* t0 = 2 * Y1                  */
     fep384_mul2(t1, t0);    /* t1 = 4 * Y1                  */
-    fep384_mul(t2, t0, t1); /* t2 = 8 * Y1^2                */
+    fep384_sq(t2, t0);      /* t2 = 4 * Y1^2                */
+    fep384_mul2(t2, t2);    /* t2 = 8 * Y1^2                */
     fep384_sq(U, t2);       /* U = 64 * Y1^4                */
 
     fep384_mul(S, t2, q[0]);
