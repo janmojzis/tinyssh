@@ -68,6 +68,16 @@ static void dbl(gep384 p, gep384 q) {
     fep384_sub(o[1], o[1], U); /* Y3 = M * (S - X3) - 64 * Y1^4 */
 
     copy(p, o);
+
+    cleanup(o);
+    cleanup(t0);
+    cleanup(t1);
+    cleanup(t2);
+    cleanup(S);
+    cleanup(S2);
+    cleanup(M);
+    cleanup(ZZ);
+    cleanup(U);
 }
 
 /* Window additions can omit the equal-point case. */
@@ -107,12 +117,28 @@ static void add(gep384 out, gep384 p, gep384 q, int complete) {
         gep384 doubled;
         dbl(doubled, p);
         cmov(o, doubled, (1 + fep384_isnonzero(H)) & (1 + fep384_isnonzero(R)));
+        cleanup(doubled);
     }
     /* if (p = neutral) o = q */
     /* if (q = neutral) o = p */
     cmov(o, q, isneutral(p));
     cmov(o, p, isneutral(q));
     copy(out, o);
+
+    cleanup(o);
+    cleanup(ZZ1);
+    cleanup(ZZ2);
+    cleanup(S1);
+    cleanup(S2);
+    cleanup(R);
+    cleanup(RR);
+    cleanup(U1);
+    cleanup(U2);
+    cleanup(H);
+    cleanup(HH);
+    cleanup(HHH);
+    cleanup(t0);
+    cleanup(t1);
 }
 
 void gep384_add(gep384 out, gep384 p, gep384 q) { add(out, p, q, 1); }
@@ -123,6 +149,7 @@ checks if point is on curve x^3 - 3x + b = y^2
 static int checkaffine(const fep384 x, const fep384 y) {
 
     fep384 tmpx, tmpy;
+    int ret;
 
     fep384_sq(tmpx, x);
     fep384_mul(tmpx, tmpx, x);      /*           x ^ 3          */
@@ -133,11 +160,16 @@ static int checkaffine(const fep384 x, const fep384 y) {
     fep384_sq(tmpy, y); /*  y ^ 2                   */
 
     fep384_sub(tmpx, tmpx, tmpy); /*  y ^ 2  = x ^ 3 - 3x + b */
-    return fep384_isnonzero(tmpx);
+    ret = fep384_isnonzero(tmpx);
+
+    cleanup(tmpx);
+    cleanup(tmpy);
+    return ret;
 }
 
 int gep384_tobytes(unsigned char *out, gep384 in) {
     fep384 invz, invz2, x, y;
+    int ret;
 
     /* Inversion maps zero to zero. The resulting (0,0) fails checkaffine. */
 
@@ -149,7 +181,13 @@ int gep384_tobytes(unsigned char *out, gep384 in) {
 
     fep384_tobytes(out, x);
     fep384_tobytes(out + 48, y);
-    return checkaffine(x, y);
+    ret = checkaffine(x, y);
+
+    cleanup(invz);
+    cleanup(invz2);
+    cleanup(x);
+    cleanup(y);
+    return ret;
 }
 
 int gep384_frombytes(gep384 out, const unsigned char *in) {
@@ -194,9 +232,12 @@ void gep384_scalarmult(gep384 o, gep384 q, const crypto_uint32 scalar[12]) {
             cmov(sp, t[j], crypto_uint32_equal_01(e[i], j));
         add(p, p, sp, 0);
     }
-    cleanup(e);
-
     copy(o, p);
+
+    cleanup(e);
+    cleanup(t);
+    cleanup(sp);
+    cleanup(p);
 }
 
 void gep384_scalarmult_base(gep384 out, const crypto_uint32 scalar[12]) {

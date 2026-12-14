@@ -1,3 +1,4 @@
+#include "cleanup.h"
 #include "fep384.h"
 #include "crypto_int64.h"
 
@@ -34,32 +35,36 @@ if (b) f = g, with b in {0, 1}
 void fep384_cmov(fep384 f, const fep384 g, crypto_uint32 b) {
 
     long long i;
-    fep384 t;
     crypto_uint32 mask = crypto_uint32_bottombit_mask(b);
 
-    for (i = 0; i < 12; ++i) t[i] = mask & (f[i] ^ g[i]);
-    for (i = 0; i < 12; ++i) f[i] ^= t[i];
-    fep384_0(t);
+    for (i = 0; i < 12; ++i) f[i] ^= mask & (f[i] ^ g[i]);
 }
 
 /*
 If r + carry*2^384 >= p, subtract p.
+The first pass computes only the borrow of r - p, so no secret
+temporary array is left on the stack.
 */
 void fep384_reducesmall(fep384 r, const fep384 p, const crypto_uint64 carry) {
 
-    crypto_uint64 pb = 0, b;
+    crypto_uint64 pb = 0;
+    crypto_uint32 mask;
     long long i;
-    fep384 t;
 
     for (i = 0; i < 12; ++i) {
         pb += (crypto_uint64) p[i];
-        b = crypto_uint64_topbit_01((crypto_uint64) r[i] - pb);
-        t[i] = (crypto_uint64) r[i] - pb + (b << 32);
-        pb = b;
+        pb = crypto_uint64_topbit_01((crypto_uint64) r[i] - pb);
     }
-    crypto_uint32 mask = (crypto_uint32) ~crypto_uint64_topbit_mask(carry - pb);
-    for (i = 0; i < 12; ++i) r[i] ^= mask & (r[i] ^ t[i]);
-    fep384_0(t);
+    mask = (crypto_uint32) ~crypto_uint64_topbit_mask(carry - pb);
+
+    pb = 0;
+    for (i = 0; i < 12; ++i) {
+        crypto_uint64 word;
+        pb += (crypto_uint64) (p[i] & mask);
+        word = (crypto_uint64) r[i] - pb;
+        r[i] = (crypto_uint32) word;
+        pb = crypto_uint64_topbit_01(word);
+    }
 }
 
 static const fep384 p = {0xffffffff, 0x00000000, 0x00000000, 0xffffffff,
@@ -162,6 +167,7 @@ void fep384_mul(fep384 out, const fep384 a, const fep384 b) {
 
     product[23] = (crypto_int64) carry;
     reduce_product(out, product);
+    cleanup(product);
 }
 
 static inline void column_sq(crypto_int64 *column, crypto_uint64 *carry,
@@ -215,6 +221,7 @@ void fep384_sq(fep384 out, const fep384 a) {
 
     product[23] = (crypto_int64) carry;
     reduce_product(out, product);
+    cleanup(product);
 }
 
 /*
@@ -240,6 +247,7 @@ void fep384_mul3(fep384 o, const fep384 a) {
     fep384 twice;
     fep384_mul2(twice, a);
     fep384_add(o, twice, a);
+    cleanup(twice);
 }
 
 /*
@@ -329,6 +337,12 @@ void fep384_inv(fep384 out, const fep384 in) {
     fep384_mul(acc, acc, m30);
     sqn(acc, acc, 2);
     fep384_mul(out, acc, in);
+
+    cleanup(acc);
+    cleanup(m2);
+    cleanup(m15);
+    cleanup(m30);
+    cleanup(m32);
 }
 
 /*
@@ -343,6 +357,7 @@ void fep384_tobytes(unsigned char *out, const fep384 in) {
     fep384_reducesmall(x, p, 0);
     for (i = 0; i < 12; ++i)
         crypto_uint32_store_bigendian(out + 44 - 4 * i, x[i]);
+    cleanup(x);
 }
 
 /*

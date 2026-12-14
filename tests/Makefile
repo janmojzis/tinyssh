@@ -400,7 +400,7 @@ fe25519.o: fe25519.c crypto_verify_32.h cleanup.h fe.h \
  ../cryptoint/crypto_uint32.h ../cryptoint/crypto_uint64.h fe25519.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c fe25519.c
 
-fep384.o: fep384.c fep384.h ../cryptoint/crypto_uint32.h \
+fep384.o: fep384.c cleanup.h fep384.h ../cryptoint/crypto_uint32.h \
  ../cryptoint/crypto_uint64.h ../cryptoint/crypto_int64.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c fep384.c
 
