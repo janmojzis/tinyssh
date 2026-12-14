@@ -50,7 +50,7 @@ void scp384_add(scp384 out, const scp384 a, const scp384 b) {
    before the final conditional subtraction is below 2n. */
 static void montgomery(scp384 out, const scp384 a, const scp384 b) {
     const crypto_uint32 n0_inverse = 0xe88fdc45; /* -1/n mod 2^32 */
-    crypto_uint32 t[25] = {0};
+    crypto_uint32 t[24] = {0}, top = 0;
 
     for (int i = 0; i < 12; ++i) {
         crypto_uint64 carry = 0;
@@ -70,15 +70,13 @@ static void montgomery(scp384 out, const scp384 a, const scp384 b) {
             t[i + j] = (crypto_uint32) carry;
             carry >>= 32;
         }
-        for (int j = i + 12; j < 25; ++j) {
-            carry += t[j];
-            t[j] = (crypto_uint32) carry;
-            carry >>= 32;
-        }
+        carry += (crypto_uint64) t[i + 12] + top;
+        t[i + 12] = (crypto_uint32) carry;
+        top = (crypto_uint32) (carry >> 32);
     }
 
     for (int i = 0; i < 12; ++i) out[i] = t[i + 12];
-    fep384_reducesmall(out, order, t[24]);
+    fep384_reducesmall(out, order, top);
     cleanup(t);
 }
 
