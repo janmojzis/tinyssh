@@ -4,6 +4,7 @@
 - crypto_hash_sha*: update API (align with lib25519)
 - crypto_sign*: update API (align with lib25519)
 - buf: rename buf_putsharedsecret to buf_putmpint
+- main_tinysshd: deliver input accepted before channel close to the command (ANT-2026-0B06HF95)
 
 ### 20261101
 - Extracted portable `p_openpty()` and `p_login_tty()` helpers from PTY session setup.

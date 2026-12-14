@@ -265,7 +265,8 @@ rekeying:
         if (channel_iseof())
             if (!packet.sendbuf.len)
                 if (packet.flagchanneleofreceived)
-                    if (packet.flagclosesent) break;
+                    if (packet.flagclosesent)
+                        if (!channel_writeisready()) break;
 
         watch0 = watch1 = 0;
         watchtochild = watchfromchild1 = watchfromchild2 = 0;
