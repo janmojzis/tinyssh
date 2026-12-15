@@ -6,7 +6,9 @@ Public domain.
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <fcntl.h>
+#include <pwd.h>
 #include <unistd.h>
+#include "account.h"
 #include "buf.h"
 #include "channel.h"
 #include "crypto_uint32.h"
@@ -33,6 +35,31 @@ static void reset(void) {
     channel_init();
     buf_init(&b1, space1, sizeof space1);
     buf_init(&b2, space2, sizeof space2);
+}
+
+/* the session must not start when the name belongs to another UID */
+static int droppriv(void) {
+    struct passwd *pw;
+    struct account a;
+    char *shell = 0;
+
+    pw = getpwuid(geteuid());
+    if (!pw) return 0;
+    if (!account_get(&a, pw->pw_name)) return 0;
+    if (!str_equaln(a.name, str_len(a.name), pw->pw_name)) return 0;
+    if (a.uid != pw->pw_uid || a.gid != pw->pw_gid) return 0;
+    if (!str_equaln(a.dir, str_len(a.dir), pw->pw_dir)) return 0;
+    if (!a.shell[0]) return 0;
+    if (!account_check(&a)) return 0;
+
+    a.uid += 1;
+    if (account_check(&a)) return 0;
+    if (channel_droppriv(&a, &shell)) return 0;
+    if (shell != 0) return 0;
+
+    if (account_get(&a, "tinyssh-no-such-account")) return 0;
+    if (a.name[0] || account_check(&a)) return 0;
+    return 1;
 }
 
 static void openrequest(const char *type, crypto_uint32 id,
@@ -286,6 +313,7 @@ int main(void) {
     buf_init(&b1, space1, sizeof space1);
     buf_init(&b2, space2, sizeof space2);
     if (!opentests()) ok = 0;
+    if (!droppriv()) ok = 0;
     if (!request("unknown@example", 1, SSH_MSG_CHANNEL_FAILURE)) ok = 0;
     if (!request("unknown@example", 0, 0)) ok = 0;
     if (!execandsubsystem()) ok = 0;

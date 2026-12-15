@@ -12,6 +12,7 @@ Public domain.
 #include "crypto_uint8.h"
 #include "sshcrypto.h"
 #include "limit.h"
+#include "account.h"
 #include "channel.h"
 
 #define PACKET_UNAUTHENTICATED_MESSAGES 30
@@ -52,6 +53,7 @@ struct packet {
     unsigned char sessionid[sshcrypto_hash_MAX];
     long long sessionid_len; /* length of the first exchange hash */
     char name[LOGIN_NAME_MAX + 1];
+    struct account account; /* valid after authorization */
     crypto_uint8 kex_packet_follows;
     crypto_uint8 kex_guess;
 

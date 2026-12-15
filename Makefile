@@ -16,9 +16,9 @@ LINKS=tinysshd-makekey tinysshd-printkey tinysshnoneauthd
 
 BINARIES=_tinysshd-speed tinysshd
 
-OBJLIB=blocking.o buf.o byte.o channel.o channel_drop.o channel_fork.o \
- channel_forkpty.o channel_subsystem.o cleanup.o coe.o connectioninfo.o \
- crypto_dh_x25519.o crypto_hash_sha256.o crypto_hash_sha384.o \
+OBJLIB=account.o blocking.o buf.o byte.o channel.o channel_drop.o \
+ channel_fork.o channel_forkpty.o channel_subsystem.o cleanup.o coe.o \
+ connectioninfo.o crypto_dh_x25519.o crypto_hash_sha256.o crypto_hash_sha384.o \
  crypto_hash_sha512_lib25519.o crypto_hash_sha512_tinyssh.o \
  crypto_kem_sntrup761_libntruprime.o crypto_kem_sntrup761_tinyssh.o \
  crypto_kem_sntrup761x25519.o crypto_onetimeauth_poly1305_lib1305.o \
@@ -42,10 +42,10 @@ OBJLIB=blocking.o buf.o byte.o channel.o channel_drop.o channel_fork.o \
  subprocess_sign.o trymlock.o uint16_optblocker.o uint32_optblocker.o \
  uint64_optblocker.o uint8_optblocker.o writeall.o
 
-OBJALL=_tinysshd-speed.o blocking.o buf.o byte.o channel.o channel_drop.o \
- channel_fork.o channel_forkpty.o channel_subsystem.o cleanup.o coe.o \
- connectioninfo.o crypto_dh_x25519.o crypto_hash_sha256.o crypto_hash_sha384.o \
- crypto_hash_sha512_lib25519.o crypto_hash_sha512_tinyssh.o \
+OBJALL=_tinysshd-speed.o account.o blocking.o buf.o byte.o channel.o \
+ channel_drop.o channel_fork.o channel_forkpty.o channel_subsystem.o cleanup.o \
+ coe.o connectioninfo.o crypto_dh_x25519.o crypto_hash_sha256.o \
+ crypto_hash_sha384.o crypto_hash_sha512_lib25519.o crypto_hash_sha512_tinyssh.o \
  crypto_kem_sntrup761_libntruprime.o crypto_kem_sntrup761_tinyssh.o \
  crypto_kem_sntrup761x25519.o crypto_onetimeauth_poly1305_lib1305.o \
  crypto_onetimeauth_poly1305_tinyssh.o crypto_scalarmult_curve25519.o \
@@ -92,6 +92,9 @@ _tinysshd-speed.o: _tinysshd-speed.c sig.h crypto.h \
  crypto_verify_48.h crypto_verify_96.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-speed.c
 
+account.o: account.c byte.h str.h e.h account.h limit.h haslimits.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c account.c
+
 blocking.o: blocking.c blocking.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c blocking.c
 
@@ -106,24 +109,27 @@ byte.o: byte.c cryptoint/crypto_int16.h byte.h
 channel.o: channel.c sig.h byte.h bug.h global.h e.h log.h newenv.h \
  purge.h cleanup.h iptostr.h porttostr.h buf.h cryptoint/crypto_uint8.h \
  cryptoint/crypto_uint32.h str.h logsys.h loginshell.h trymlock.h limit.h \
- haslimits.h channel.h
+ haslimits.h channel.h account.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c channel.c
 
-channel_drop.o: channel_drop.c dropuidgid.h newenv.h channel.h \
- cryptoint/crypto_uint32.h iptostr.h porttostr.h limit.h haslimits.h
+channel_drop.o: channel_drop.c dropuidgid.h newenv.h logsys.h channel.h \
+ cryptoint/crypto_uint32.h iptostr.h porttostr.h limit.h haslimits.h \
+ account.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c channel_drop.c
 
 channel_fork.o: channel_fork.c blocking.h open.h p.h e.h channel.h \
- cryptoint/crypto_uint32.h iptostr.h porttostr.h limit.h haslimits.h
+ cryptoint/crypto_uint32.h iptostr.h porttostr.h limit.h haslimits.h \
+ account.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c channel_fork.c
 
 channel_forkpty.o: channel_forkpty.c e.h coe.h p.h blocking.h global.h \
  channel.h cryptoint/crypto_uint32.h iptostr.h porttostr.h limit.h \
- haslimits.h
+ haslimits.h account.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c channel_forkpty.c
 
 channel_subsystem.o: channel_subsystem.c str.h log.h e.h channel.h \
- cryptoint/crypto_uint32.h iptostr.h porttostr.h limit.h haslimits.h
+ cryptoint/crypto_uint32.h iptostr.h porttostr.h limit.h haslimits.h \
+ account.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c channel_subsystem.c
 
 cleanup.o: cleanup.c cleanup.h
@@ -267,13 +273,14 @@ getln.o: getln.c e.h getln.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c getln.c
 
 global.o: global.c newenv.h channel.h cryptoint/crypto_uint32.h iptostr.h \
- porttostr.h limit.h haslimits.h packet.h buf.h cryptoint/crypto_uint8.h \
- sshcrypto.h crypto.h cryptoint/crypto_int16.h cryptoint/crypto_int32.h \
- cryptoint/crypto_int64.h cryptoint/crypto_int8.h \
- cryptoint/crypto_uint16.h cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
- crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
- crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
+ porttostr.h limit.h haslimits.h account.h packet.h buf.h \
+ cryptoint/crypto_uint8.h sshcrypto.h crypto.h cryptoint/crypto_int16.h \
+ cryptoint/crypto_int32.h cryptoint/crypto_int64.h \
+ cryptoint/crypto_int8.h cryptoint/crypto_uint16.h \
+ cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
+ haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
+ crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
+ haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h purge.h cleanup.h \
@@ -324,7 +331,7 @@ main_tinysshd.o: main_tinysshd.c sig.h blocking.h ssh.h purge.h cleanup.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h log.h subprocess.h global.h \
+ account.h channel.h iptostr.h porttostr.h log.h subprocess.h global.h \
  connectioninfo.h die.h str.h main.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c main_tinysshd.c
 
@@ -391,12 +398,13 @@ packet.o: packet.c purge.h cleanup.h trymlock.h packet.h buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h
+ account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet.c
 
 packet_auth.o: packet_auth.c buf.h cryptoint/crypto_uint8.h \
- cryptoint/crypto_uint32.h ssh.h e.h str.h packetparser.h subprocess.h \
- sshcrypto.h crypto.h cryptoint/crypto_int16.h cryptoint/crypto_int32.h \
+ cryptoint/crypto_uint32.h byte.h account.h limit.h haslimits.h ssh.h e.h \
+ str.h packetparser.h subprocess.h sshcrypto.h crypto.h \
+ cryptoint/crypto_int16.h cryptoint/crypto_int32.h \
  cryptoint/crypto_int64.h cryptoint/crypto_int8.h \
  cryptoint/crypto_uint16.h cryptoint/crypto_uint64.h crypto_verify_16.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
@@ -405,8 +413,7 @@ packet_auth.o: packet_auth.c buf.h cryptoint/crypto_uint8.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h bug.h global.h log.h \
- purge.h cleanup.h packet.h limit.h haslimits.h channel.h iptostr.h \
- porttostr.h
+ purge.h cleanup.h packet.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_auth.c
 
 packet_channel_open.o: packet_channel_open.c buf.h \
@@ -421,18 +428,19 @@ packet_channel_open.o: packet_channel_open.c buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h
+ account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_channel_open.c
 
 packet_channel_recv.o: packet_channel_recv.c bug.h global.h e.h log.h \
  buf.h cryptoint/crypto_uint8.h cryptoint/crypto_uint32.h channel.h \
- iptostr.h porttostr.h limit.h haslimits.h ssh.h packetparser.h packet.h \
- sshcrypto.h crypto.h cryptoint/crypto_int16.h cryptoint/crypto_int32.h \
- cryptoint/crypto_int64.h cryptoint/crypto_int8.h \
- cryptoint/crypto_uint16.h cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
- crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
- crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
+ iptostr.h porttostr.h limit.h haslimits.h account.h ssh.h packetparser.h \
+ packet.h sshcrypto.h crypto.h cryptoint/crypto_int16.h \
+ cryptoint/crypto_int32.h cryptoint/crypto_int64.h \
+ cryptoint/crypto_int8.h cryptoint/crypto_uint16.h \
+ cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
+ haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
+ crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
+ haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h
@@ -450,13 +458,13 @@ packet_channel_request.o: packet_channel_request.c buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h
+ account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_channel_request.c
 
 packet_channel_send.o: packet_channel_send.c bug.h global.h e.h log.h \
  buf.h cryptoint/crypto_uint8.h cryptoint/crypto_uint32.h channel.h \
- iptostr.h porttostr.h limit.h haslimits.h ssh.h packet.h sshcrypto.h \
- crypto.h cryptoint/crypto_int16.h cryptoint/crypto_int32.h \
+ iptostr.h porttostr.h limit.h haslimits.h account.h ssh.h packet.h \
+ sshcrypto.h crypto.h cryptoint/crypto_int16.h cryptoint/crypto_int32.h \
  cryptoint/crypto_int64.h cryptoint/crypto_int8.h \
  cryptoint/crypto_uint16.h cryptoint/crypto_uint64.h crypto_verify_16.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
@@ -479,7 +487,7 @@ packet_get.o: packet_get.c byte.h e.h bug.h global.h log.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h numtostr.h packet.h \
- limit.h haslimits.h channel.h iptostr.h porttostr.h
+ limit.h haslimits.h account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_get.c
 
 packet_global_request.o: packet_global_request.c buf.h \
@@ -494,7 +502,7 @@ packet_global_request.o: packet_global_request.c buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h packetparser.h ssh.h
+ account.h channel.h iptostr.h porttostr.h packetparser.h ssh.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_global_request.c
 
 packet_hello.o: packet_hello.c buf.h cryptoint/crypto_uint8.h \
@@ -509,7 +517,7 @@ packet_hello.o: packet_hello.c buf.h cryptoint/crypto_uint8.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h
+ account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_hello.c
 
 packet_kex.o: packet_kex.c buf.h cryptoint/crypto_uint8.h \
@@ -523,8 +531,8 @@ packet_kex.o: packet_kex.c buf.h cryptoint/crypto_uint8.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h packetparser.h bug.h \
- global.h e.h log.h packet.h limit.h haslimits.h channel.h iptostr.h \
- porttostr.h str.h stringparser.h
+ global.h e.h log.h packet.h limit.h haslimits.h account.h channel.h \
+ iptostr.h porttostr.h str.h stringparser.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_kex.c
 
 packet_kexdh.o: packet_kexdh.c buf.h cryptoint/crypto_uint8.h \
@@ -538,8 +546,8 @@ packet_kexdh.o: packet_kexdh.c buf.h cryptoint/crypto_uint8.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h packetparser.h bug.h \
- global.h log.h purge.h cleanup.h subprocess.h packet.h limit.h \
- haslimits.h channel.h iptostr.h porttostr.h
+ global.h log.h purge.h cleanup.h subprocess.h account.h limit.h \
+ haslimits.h packet.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_kexdh.c
 
 packet_put.o: packet_put.c cryptoint/crypto_uint32.h buf.h \
@@ -553,7 +561,7 @@ packet_put.o: packet_put.c cryptoint/crypto_uint32.h buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h ssh.h packet.h limit.h \
- haslimits.h channel.h iptostr.h porttostr.h
+ haslimits.h account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_put.c
 
 packet_recv.o: packet_recv.c e.h buf.h cryptoint/crypto_uint8.h \
@@ -567,7 +575,7 @@ packet_recv.o: packet_recv.c e.h buf.h cryptoint/crypto_uint8.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h
+ account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_recv.c
 
 packet_send.o: packet_send.c writeall.h e.h byte.h purge.h cleanup.h \
@@ -581,7 +589,7 @@ packet_send.o: packet_send.c writeall.h e.h byte.h purge.h cleanup.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h
+ account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_send.c
 
 packet_unimplemented.o: packet_unimplemented.c buf.h \
@@ -596,7 +604,7 @@ packet_unimplemented.o: packet_unimplemented.c buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h
+ account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_unimplemented.c
 
 packetparser.o: packetparser.c e.h cryptoint/crypto_uint32.h bug.h \
@@ -657,7 +665,7 @@ sshcrypto_cipher.o: sshcrypto_cipher.c crypto.h cryptoint/crypto_int16.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h stringparser.h e.h log.h \
  bug.h global.h str.h byte.h packet.h buf.h sshcrypto.h limit.h \
- haslimits.h channel.h iptostr.h porttostr.h
+ haslimits.h account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c sshcrypto_cipher.c
 
 sshcrypto_cipher_chachapoly.o: sshcrypto_cipher_chachapoly.c \
@@ -672,7 +680,7 @@ sshcrypto_cipher_chachapoly.o: sshcrypto_cipher_chachapoly.c \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h bug.h global.h log.h \
- packet.h limit.h haslimits.h channel.h iptostr.h porttostr.h
+ packet.h limit.h haslimits.h account.h channel.h iptostr.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c sshcrypto_cipher_chachapoly.c
 
 sshcrypto_kex.o: sshcrypto_kex.c crypto.h cryptoint/crypto_int16.h \
@@ -764,7 +772,7 @@ subprocess_auth.o: subprocess_auth.c str.h open.h dropuidgid.h global.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h getln.h bug.h limit.h \
- haslimits.h subprocess.h
+ haslimits.h subprocess.h account.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c subprocess_auth.c
 
 subprocess_sign.o: subprocess_sign.c load.h log.h open.h writeall.h \
@@ -778,7 +786,8 @@ subprocess_sign.o: subprocess_sign.c load.h log.h open.h writeall.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
- crypto_sort_uint32.h crypto_stream_chacha20.h subprocess.h
+ crypto_sort_uint32.h crypto_stream_chacha20.h subprocess.h account.h \
+ limit.h haslimits.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c subprocess_sign.c
 
 tinysshd.o: tinysshd.c str.h main.h

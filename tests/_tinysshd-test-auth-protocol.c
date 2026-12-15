@@ -96,9 +96,13 @@ static int rejectmethod(const char *method) {
         service("ssh-userauth", 0);
         auth(user, sizeof user - 1, "ssh-connection", method, 0);
         disconnectpacket();
+        packet.account.name[0] = 'x';
+        packet.account.uid = 1;
         ret = packet_auth(&b1, &b2, 0);
         if (ret || packet.sendpacketid != 2 || packet.receivepacketid != 3)
             _exit(100);
+        /* no account is left from a refused attempt */
+        if (packet.account.name[0] || packet.account.uid) _exit(101);
         _exit(0);
     }
     return waitstatus(pid, 0);
@@ -126,6 +130,10 @@ static int noneauthorized(void) {
             _exit(101);
         if (!str_equaln(packet.name, str_len(packet.name), pw->pw_name))
             _exit(102);
+        if (packet.account.uid != pw->pw_uid) _exit(103);
+        if (!str_equaln(packet.account.name, str_len(packet.account.name),
+                        pw->pw_name))
+            _exit(104);
         _exit(0);
     }
     return waitstatus(pid, 0);

@@ -48,18 +48,19 @@ Function also sets environment variables PATH, SSH_CONNECTION and MAIL.
 Connection information is obtained once, when the connection starts
 (see main_tinysshd.c); the peer may already be gone at this point.
 */
-int channel_open(const char *user, crypto_uint32 id, crypto_uint32 remotewindow,
-                 crypto_uint32 maxpacket, crypto_uint32 *localwindow) {
+int channel_open(const struct account *account, crypto_uint32 id,
+                 crypto_uint32 remotewindow, crypto_uint32 maxpacket,
+                 crypto_uint32 *localwindow) {
 
     struct buf b = {channel.buf0, 0, CHANNEL_BUFSIZE};
 
-    if (!localwindow) bug_inval();
+    if (!account || !localwindow) bug_inval();
     if (!maxpacket) bug_proto();
     if (channel.maxpacket != 0) return 0;
     if (channel.pid != 0) return 0;
 
-    /* copy user-name */
-    if (!str_copyn(channel.user, sizeof channel.user, user)) bug_nomem();
+    /* copy the account from authorization */
+    byte_copy(&channel.account, sizeof channel.account, account);
 
     /* set id, maxpacket, remotewindow, localwindow */
     channel.id = id;
@@ -89,7 +90,7 @@ int channel_open(const char *user, crypto_uint32 id, crypto_uint32 remotewindow,
     buf_purge(&b);
     buf_puts(&b, _PATH_MAILDIR);
     buf_puts(&b, "/");
-    buf_puts(&b, user);
+    buf_puts(&b, channel.account.name);
     buf_putnum8(&b, 0);
     if (!newenv_env("MAIL", (char *) b.buf)) return 0;
 #endif
@@ -191,8 +192,7 @@ int channel_exec(const char *cmd) {
     else { channel.pid = channel_fork(fd); }
     if (channel.pid == -1) return 0;
     if (channel.pid == 0) {
-        logsys_login(channel.user, channel.remoteip, 0, 0);
-        if (!channel_droppriv(channel.user, &shell)) _exit(111);
+        if (!channel_droppriv(&channel.account, &shell)) _exit(111);
         if (cmd) {
             run[0] = shell;
             run[1] = (char *) "-c";
@@ -503,7 +503,7 @@ int channel_waitnohang(int *s, int *e) {
     if (r <= 0) return 0;
 
     if (channel.flagterminal) {
-        logsys_logout(channel.user, channel.remoteip, channel.termname,
+        logsys_logout(channel.account.name, channel.remoteip, channel.termname,
                       channel.pid);
     }
 

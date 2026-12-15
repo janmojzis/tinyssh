@@ -1,10 +1,12 @@
 #ifndef CHANNEL_H____
 #define CHANNEL_H____
 
+#include <sys/types.h>
 #include "crypto_uint32.h"
 #include "iptostr.h"
 #include "porttostr.h"
 #include "limit.h"
+#include "account.h"
 
 #define CHANNEL_BUFSIZE 131072
 
@@ -31,7 +33,7 @@ struct channel {
     char remoteport[PORTTOSTR_LEN];
 
     /* terminal */
-    char user[LOGIN_NAME_MAX + 1];
+    struct account account;
     char termname[TTY_NAME_MAX + 1];
     int flagterminal;
     int master;
@@ -49,7 +51,7 @@ struct channel {
 extern struct channel channel;
 
 /* channel_drop.c */
-extern int channel_droppriv(char *, char **);
+extern int channel_droppriv(const struct account *, char **);
 /* channel_fork.c */
 extern long long channel_fork(int[3]);
 /* channel_forkpty.c */
@@ -57,7 +59,7 @@ extern long long channel_forkpty(int[3], int, int);
 extern int channel_openpty(int *, int *);
 
 /* channel.c */
-extern int channel_open(const char *, crypto_uint32, crypto_uint32,
+extern int channel_open(const struct account *, crypto_uint32, crypto_uint32,
                         crypto_uint32, crypto_uint32 *);
 extern int channel_openterminal(const char *, crypto_uint32, crypto_uint32,
                                 crypto_uint32, crypto_uint32);

@@ -57,7 +57,7 @@ int packet_channel_open(struct buf *b1, struct buf *b2) {
 
         /* send confirmation */
         buf_purge(b1);
-        if (channel_open(packet.name, id, remotewindow, maxpacket,
+        if (channel_open(&packet.account, id, remotewindow, maxpacket,
                          &localwindow)) {
             buf_purge(b2);
             buf_putnum8(

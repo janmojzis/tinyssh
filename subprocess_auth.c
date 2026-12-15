@@ -10,7 +10,6 @@ Public domain.
 #include <sys/stat.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <pwd.h>
 #include "str.h"
 #include "open.h"
 #include "dropuidgid.h"
@@ -211,7 +210,8 @@ static int subprocess_auth_authorizedkeys_(const char *keyname, const char *key,
 The 'subprocess_auth' is used for authorization using
 ~/.ssh/authorized_keys file.
 */
-int subprocess_auth(const char *account, const char *keyname, const char *key) {
+int subprocess_auth(const struct account *a, const char *keyname,
+                    const char *key) {
 
     pid_t pid, r;
     int status;
@@ -226,7 +226,6 @@ int subprocess_auth(const char *account, const char *keyname, const char *key) {
     if (pid == 0) {
 
 #define buf global_bspace2 /* reusing global buffer */
-        struct passwd *pw;
 
         /* the child must not outlive the caller's timeout */
         alarm(left);
@@ -236,38 +235,33 @@ int subprocess_auth(const char *account, const char *keyname, const char *key) {
             global_die(111);
         }
 
-        if (!account || !keyname || !key) bug_inval();
+        if (!a || !keyname || !key) bug_inval();
         if (sshcrypto_sign_BASE64PUBLICKEYMIN > str_len(key) + 1) bug_inval();
 
         /* drop privileges */
-        pw = getpwnam(account);
-        if (!pw) {
-            log_w3("auth: account ", account, ": not exist");
-            global_die(111);
-        }
-        if (!dropuidgid(pw->pw_name, pw->pw_uid, pw->pw_gid)) {
-            log_w2("auth: unable to drop privileges to account ", account);
+        if (!dropuidgid(a->name, a->uid, a->gid)) {
+            log_w2("auth: unable to drop privileges to account ", a->name);
             global_die(111);
         }
 
         /* change directory to ~/.ssh */
-        if (chdir(pw->pw_dir) == -1) {
-            log_w2("auth: unable to change directory to ", pw->pw_dir);
+        if (chdir(a->dir) == -1) {
+            log_w2("auth: unable to change directory to ", a->dir);
             global_die(111);
         }
         /* the home directory, where .ssh (possibly a symlink) is looked up */
         if (!checkcwd((char *) buf, sizeof buf, geteuid())) {
-            log_w2("auth: unable to use home directory ", pw->pw_dir);
+            log_w2("auth: unable to use home directory ", a->dir);
             global_die(111);
         }
-        log_d2("auth: path: ok: ", pw->pw_dir);
+        log_d2("auth: path: ok: ", a->dir);
         if (chdir(".ssh") == -1) {
-            log_w3("auth: unable to change directory to ", pw->pw_dir, "/.ssh");
+            log_w3("auth: unable to change directory to ", a->dir, "/.ssh");
             global_die(111);
         }
 
         /* authorization starts here */
-        if (!subprocess_auth_authorizedkeys_(keyname, key, pw->pw_dir,
+        if (!subprocess_auth_authorizedkeys_(keyname, key, a->dir,
                                              (char *) buf, sizeof buf))
             global_die(111);
         /* authorization ends here */

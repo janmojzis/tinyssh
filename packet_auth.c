@@ -5,8 +5,10 @@ Jan Mojzis
 Public domain.
 */
 
-#include <pwd.h>
+#include <unistd.h>
 #include "buf.h"
+#include "byte.h"
+#include "account.h"
 #include "ssh.h"
 #include "e.h"
 #include "str.h"
@@ -30,9 +32,13 @@ static int packet_disconnect_(struct buf *b, crypto_uint32 reason,
     return packet_sendall();
 }
 
+#define AUTH_NONE 1
+#define AUTH_PUBLICKEY 2
+
 int packet_auth(struct buf *b, struct buf *b2, int flagnoneauth) {
 
     crypto_uint8 ch, flagsignature;
+    int method;
     long long pos, i, count, sign_bytes = 0;
     crypto_uint32 len;
     const char *pkname;
@@ -80,6 +86,7 @@ int packet_auth(struct buf *b, struct buf *b2, int flagnoneauth) {
     for (count = 0; count < 32; ++count) {
         /* receive userauth request */
         pkname = "unknown";
+        method = 0;
         pos = 0;
         buf_purge(b);
         if (!packet_getall(b, 0)) return 0;
@@ -115,15 +122,9 @@ int packet_auth(struct buf *b, struct buf *b2, int flagnoneauth) {
             if auth. none is enabled verify the user against the process UID
             */
             if (flagnoneauth) {
-                struct passwd *pw;
                 pkname = "none";
                 pos = packetparser_end(b->buf, b->len, pos);
-                pw = getpwnam(packet.name);
-                if (pw && pw->pw_uid == geteuid()) {
-                    b->len = 0;
-                    b->buf[0] = 0;
-                    goto authorized;
-                }
+                method = AUTH_NONE;
             }
         }
         if (str_equaln((char *) b->buf + pos - len, len, "password"))
@@ -200,16 +201,35 @@ int packet_auth(struct buf *b, struct buf *b2, int flagnoneauth) {
                 b->len = smlen;
                 buf_purge(b);
 
-                /* authorize user -  using authorized_keys */
                 buf_purge(b);
                 putsignpkbase64(b, pk);
                 buf_putnum8(b, 0);
-                if (subprocess_auth(packet.name, pkname, (char *) b->buf) == 0)
+                method = AUTH_PUBLICKEY;
+            }
+        }
+
+        /* authorize user */
+        if (method) {
+            if (!account_get(&packet.account, packet.name)) {
+                log_w3("auth: account ", packet.name, ": not exist");
+            }
+            else if (method == AUTH_NONE) {
+                if (packet.account.uid == geteuid()) {
+                    b->len = 0;
+                    b->buf[0] = 0;
+                    goto authorized;
+                }
+            }
+            else {
+                /* using authorized_keys */
+                if (subprocess_auth(&packet.account, pkname,
+                                    (char *) b->buf) == 0)
                     goto authorized;
             }
         }
 
         /* reject */
+        byte_zero(&packet.account, sizeof packet.account);
         log_d5("auth: ", packet.name, ": ", pkname, " rejected");
         buf_purge(b);
         buf_putnum8(b, SSH_MSG_USERAUTH_FAILURE);
