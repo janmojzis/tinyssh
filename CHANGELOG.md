@@ -7,6 +7,7 @@
 - main_tinysshd: deliver input accepted before channel close to the command (ANT-2026-0B06HF95)
 - subprocess_auth: run the authorized_keys helper in a session of its own (ANT-2026-1ZJ923EX)
 - subprocess_auth: stop checking the path at the first unsafe directory (ANT-2026-8151QAQY)
+- dropuidgid: change groups whenever the user ID is changed (ANT-2026-AY2FN0TD)
 
 ### 20261101
 - Extracted portable `p_openpty()` and `p_login_tty()` helpers from PTY session setup.

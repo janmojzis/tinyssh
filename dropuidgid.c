@@ -18,8 +18,8 @@ initializes supplementary group IDs.
 */
 int dropuidgid(const char *name, uid_t uid, gid_t gid) {
 
-    /* we can change group only as the root */
-    if (geteuid() == 0) {
+    /* change groups as root, or whenever the user ID is changed below */
+    if (geteuid() == 0 || geteuid() != uid) {
         if (setgid(gid) == -1) return 0;
         if (getgid() != gid) {
             errno = EPERM;
