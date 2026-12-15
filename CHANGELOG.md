@@ -10,6 +10,7 @@
 - dropuidgid: change groups whenever the user ID is changed (ANT-2026-AY2FN0TD)
 - channel_droppriv: refuse the session if the user name now belongs to another UID (ANT-2026-GOJJG725)
 - packet_auth: refuse an authorization at a random time 10 to 20 ms after its start (ANT-2026-8UFPG7U9)
+- channel: reset signal actions and mask in the session child (ANT-2026-F5NL74C6)
 
 ### 20261101
 - Extracted portable `p_openpty()` and `p_login_tty()` helpers from PTY session setup.

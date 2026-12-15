@@ -6,6 +6,7 @@ Public domain.
 */
 
 #include <unistd.h>
+#include "sig.h"
 #include "e.h"
 #include "coe.h"
 #include "p.h"
@@ -53,6 +54,7 @@ long long channel_forkpty(int fd[3], int master, int slave) {
             close(master);
             return -1;
         case 0:
+            sig_reset();
             close(master);
             close(pi[0]);
             if (p_login_tty(slave) == -1) global_die(111);

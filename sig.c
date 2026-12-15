@@ -8,3 +8,23 @@ void sig_catch(int sig, void (*handler)(int)) {
     sigemptyset(&sa.sa_mask);
     sigaction(sig, &sa, (struct sigaction *) 0);
 }
+
+/* NSIG is not defined by POSIX */
+#ifndef NSIG
+#define NSIG 65
+#endif
+
+/*
+The 'sig_reset' function sets the signals below NSIG to the default action
+and unblocks all signals. A higher signal (e.g. a realtime signal on
+FreeBSD, where NSIG is 32) is left as is.
+*/
+void sig_reset(void) {
+
+    sigset_t ss;
+    int i;
+
+    for (i = 1; i < NSIG; ++i) sig_uncatch(i);
+    sigemptyset(&ss);
+    sigprocmask(SIG_SETMASK, &ss, (sigset_t *) 0);
+}

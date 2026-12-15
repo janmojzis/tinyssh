@@ -16,7 +16,7 @@ ALLOBJECTS= account.o _tinysshd-printkex.o _tinysshd-test-auth-protocol.o _tinys
 AUTOHEADERS= hasclosefrom.h haslib1305.h haslib25519.h haslibntruprime.h haslibrandombytes.h haslibutilh.h haslimits.h haslogintty.h hasmlock.h hasopenpty.h hasutilh.h hasutmp.h hasutmpaddrv6.h hasutmphost.h hasutmploginlogout.h hasutmplogwtmp.h hasutmpname.h hasutmppid.h hasutmptime.h hasutmptv.h hasutmptype.h hasutmpuser.h hasutmpx.h hasutmpxaddrv6.h hasutmpxsyslen.h hasutmpxupdwtmpx.h hasvalgrind.h
 TESTOUT= test-auth-protocol.out test-channel-early-eof.out test-channel-flow.out test-channel-protocol.out test-closefrom.out test-crypto-dh.out test-crypto-hash.out test-crypto-kem.out test-crypto-onetimeauth.out test-crypto-sign.out test-crypto-sort.out test-crypto-verify.out test-kex-protocol.out test-packet-global-request.out test-packet-protocol.out test-packet-sequence.out test-pty.out test-rekey-protocol.out test-signal-handlers.out test-subsystem-options.out test-tinysshd-ignore.out test-tinysshd-makekey.out test-tinysshd-printkey.out test-tinysshd.out test-log.out test-kex-loworder.out
 TESTS= test-auth-protocol.sh test-channel-early-eof.sh test-channel-flow.sh test-channel-protocol.sh test-closefrom.sh test-crypto-dh.sh test-crypto-hash.sh test-crypto-kem.sh test-crypto-onetimeauth.sh test-crypto-sign.sh test-crypto-sort.sh test-crypto-verify.sh test-kex-protocol.sh test-packet-global-request.sh test-packet-protocol.sh test-packet-sequence.sh test-pty.sh test-rekey-protocol.sh test-signal-handlers.sh test-subsystem-options.sh test-tinysshd-ignore.sh test-tinysshd-makekey.sh test-tinysshd-printkey.sh test-tinysshd.sh test-log.sh test-kex-loworder.sh
-SSHTESTS=test-forced-command-env.sh test-session-id-rekey.sh test-session-no-pty.sh test-pty-hangup.sh test-channel-close-pending.sh
+SSHTESTS=test-forced-command-env.sh test-session-id-rekey.sh test-session-no-pty.sh test-pty-hangup.sh test-channel-close-pending.sh test-session-signals.sh
 
 all: $(AUTOHEADERS) $(PROGRAMS) $(LINKS)
 
@@ -255,10 +255,10 @@ buf.o: buf.c byte.h str.h purge.h cleanup.h randombytes.h \
 byte.o: byte.c ../cryptoint/crypto_int16.h byte.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c byte.c
 
-channel.o: channel.c sig.h byte.h bug.h global.h e.h log.h newenv.h \
- purge.h cleanup.h iptostr.h porttostr.h buf.h ../cryptoint/crypto_uint8.h \
- ../cryptoint/crypto_uint32.h str.h logsys.h loginshell.h trymlock.h limit.h \
- haslimits.h channel.h account.h
+channel.o: channel.c byte.h bug.h global.h e.h log.h newenv.h purge.h \
+ cleanup.h iptostr.h porttostr.h buf.h ../cryptoint/crypto_uint8.h \
+ ../cryptoint/crypto_uint32.h str.h logsys.h loginshell.h trymlock.h \
+ limit.h haslimits.h channel.h account.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c channel.c
 
 channel_drop.o: channel_drop.c dropuidgid.h newenv.h logsys.h channel.h \
@@ -266,14 +266,14 @@ channel_drop.o: channel_drop.c dropuidgid.h newenv.h logsys.h channel.h \
  account.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c channel_drop.c
 
-channel_fork.o: channel_fork.c blocking.h open.h p.h e.h channel.h \
+channel_fork.o: channel_fork.c sig.h blocking.h open.h p.h e.h channel.h \
  ../cryptoint/crypto_uint32.h iptostr.h porttostr.h limit.h haslimits.h \
  account.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c channel_fork.c
 
-channel_forkpty.o: channel_forkpty.c e.h coe.h p.h blocking.h global.h \
- channel.h ../cryptoint/crypto_uint32.h iptostr.h porttostr.h limit.h \
- haslimits.h account.h
+channel_forkpty.o: channel_forkpty.c sig.h e.h coe.h p.h blocking.h \
+ global.h channel.h ../cryptoint/crypto_uint32.h iptostr.h porttostr.h \
+ limit.h haslimits.h account.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c channel_forkpty.c
 
 channel_subsystem.o: channel_subsystem.c str.h log.h e.h channel.h \
