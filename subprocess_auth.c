@@ -85,8 +85,6 @@ static void check(uid_t uid, const char *d, const char *f, long long *err) {
         *err = 1;
     else if (f)
         log_d4("auth: path: ok: ", d, "/", f);
-    else
-        log_d2("auth: path: ok: ", d);
 }
 
 /*
@@ -101,7 +99,7 @@ static int checkcwd(char *path, long long pathlen, uid_t uid) {
 
     if (!getcwd(path, pathlen)) return 0;
     i = str_len(path);
-    while (i > 1) {
+    while (i > 1 && err == 0) {
         check(uid, path, 0, &err);
         while (i > 0 && path[i] != '/') --i;
         path[i] = 0;
@@ -157,7 +155,7 @@ static int subprocess_auth_checkpath_(char *path, long long pathlen, uid_t uid,
                     break;
                 }
             }
-        } while (j > 0);
+        } while (j > 0 && err == 0);
     }
 
     /*
@@ -189,6 +187,7 @@ static int subprocess_auth_authorizedkeys_(const char *keyname, const char *key,
         close(fd);
         return 0;
     }
+    log_d3("auth: path: ok: ", dir, "/.ssh/authorized_keys");
 
     do {
         r = getln_nul_as_newline(fd, buf, bufmax);
@@ -261,6 +260,7 @@ int subprocess_auth(const char *account, const char *keyname, const char *key) {
             log_w2("auth: unable to use home directory ", pw->pw_dir);
             global_die(111);
         }
+        log_d2("auth: path: ok: ", pw->pw_dir);
         if (chdir(".ssh") == -1) {
             log_w3("auth: unable to change directory to ", pw->pw_dir, "/.ssh");
             global_die(111);
