@@ -140,8 +140,8 @@ struct sshcrypto_cipher {
     int (*stream_xor)(unsigned char *, const unsigned char *,
                       unsigned long long, const unsigned char *,
                       const unsigned char *);
-    int (*auth)(unsigned char *, const unsigned char *, unsigned long long,
-                const unsigned char *);
+    void (*auth)(unsigned char *, const unsigned char *, long long,
+                 const unsigned char *);
     long long stream_keybytes;
     long long cipher_blockbytes;
     long long auth_bytes;
@@ -156,8 +156,8 @@ extern const char *sshcrypto_cipher_name;
 extern int (*sshcrypto_stream_xor)(unsigned char *, const unsigned char *,
                                    unsigned long long, const unsigned char *,
                                    const unsigned char *);
-extern int (*sshcrypto_auth)(unsigned char *, const unsigned char *,
-                             unsigned long long, const unsigned char *);
+extern void (*sshcrypto_auth)(unsigned char *, const unsigned char *,
+                              long long, const unsigned char *);
 extern long long sshcrypto_stream_keybytes;
 extern long long sshcrypto_cipher_blockbytes;
 extern long long sshcrypto_auth_bytes;

@@ -21,8 +21,7 @@ OBJLIB=account.o blocking.o buf.o byte.o channel.o channel_drop.o \
  connectioninfo.o crypto_dh_x25519.o crypto_hash_sha256.o crypto_hash_sha384.o \
  crypto_hash_sha512_lib25519.o crypto_hash_sha512_tinyssh.o \
  crypto_kem_sntrup761_libntruprime.o crypto_kem_sntrup761_tinyssh.o \
- crypto_kem_sntrup761x25519.o crypto_onetimeauth_poly1305_lib1305.o \
- crypto_onetimeauth_poly1305_tinyssh.o crypto_scalarmult_curve25519.o \
+ crypto_kem_sntrup761x25519.o crypto_scalarmult_curve25519.o \
  crypto_sign_ed25519_lib25519.o crypto_sign_ed25519_tinyssh.o \
  crypto_sort_uint32.o crypto_stream_chacha20.o crypto_verify_16.o \
  crypto_verify_32.o crypto_verify_48.o crypto_verify_96.o crypto_xof_shake128.o \
@@ -34,21 +33,21 @@ OBJLIB=account.o blocking.o buf.o byte.o channel.o channel_drop.o \
  packet.o packet_auth.o packet_channel_open.o packet_channel_recv.o \
  packet_channel_request.o packet_channel_send.o packet_get.o \
  packet_global_request.o packet_hello.o packet_kex.o packet_kexdh.o packet_put.o \
- packet_recv.o packet_send.o packet_unimplemented.o packetparser.o porttostr.o \
- randommod.o readall.o savesync.o sc25519.o scp384.o sig.o ssh.o sshcrypto.o \
- sshcrypto_cipher.o sshcrypto_cipher_chachapoly.o sshcrypto_kex.o \
- sshcrypto_kex_curve25519.o sshcrypto_kex_sntrup761x25519.o sshcrypto_key.o \
- sshcrypto_key_ed25519.o str.o stringparser.o subprocess_auth.o \
- subprocess_sign.o trymlock.o uint16_optblocker.o uint32_optblocker.o \
- uint64_optblocker.o uint8_optblocker.o writeall.o
+ packet_recv.o packet_send.o packet_unimplemented.o packetparser.o poly1305.o \
+ poly1305_scalar32.o poly1305_scalar64.o porttostr.o randommod.o readall.o \
+ savesync.o sc25519.o scp384.o sig.o ssh.o sshcrypto.o sshcrypto_cipher.o \
+ sshcrypto_cipher_chachapoly.o sshcrypto_kex.o sshcrypto_kex_curve25519.o \
+ sshcrypto_kex_sntrup761x25519.o sshcrypto_key.o sshcrypto_key_ed25519.o str.o \
+ stringparser.o subprocess_auth.o subprocess_sign.o trymlock.o \
+ uint16_optblocker.o uint32_optblocker.o uint64_optblocker.o uint8_optblocker.o \
+ writeall.o
 
 OBJALL=_tinysshd-speed.o account.o blocking.o buf.o byte.o channel.o \
  channel_drop.o channel_fork.o channel_forkpty.o channel_subsystem.o cleanup.o \
  coe.o connectioninfo.o crypto_dh_x25519.o crypto_hash_sha256.o \
  crypto_hash_sha384.o crypto_hash_sha512_lib25519.o crypto_hash_sha512_tinyssh.o \
  crypto_kem_sntrup761_libntruprime.o crypto_kem_sntrup761_tinyssh.o \
- crypto_kem_sntrup761x25519.o crypto_onetimeauth_poly1305_lib1305.o \
- crypto_onetimeauth_poly1305_tinyssh.o crypto_scalarmult_curve25519.o \
+ crypto_kem_sntrup761x25519.o crypto_scalarmult_curve25519.o \
  crypto_sign_ed25519_lib25519.o crypto_sign_ed25519_tinyssh.o \
  crypto_sort_uint32.o crypto_stream_chacha20.o crypto_verify_16.o \
  crypto_verify_32.o crypto_verify_48.o crypto_verify_96.o crypto_xof_shake128.o \
@@ -60,9 +59,10 @@ OBJALL=_tinysshd-speed.o account.o blocking.o buf.o byte.o channel.o \
  packet.o packet_auth.o packet_channel_open.o packet_channel_recv.o \
  packet_channel_request.o packet_channel_send.o packet_get.o \
  packet_global_request.o packet_hello.o packet_kex.o packet_kexdh.o packet_put.o \
- packet_recv.o packet_send.o packet_unimplemented.o packetparser.o porttostr.o \
- randombytes.o randommod.o readall.o savesync.o sc25519.o scp384.o sig.o ssh.o \
- sshcrypto.o sshcrypto_cipher.o sshcrypto_cipher_chachapoly.o sshcrypto_kex.o \
+ packet_recv.o packet_send.o packet_unimplemented.o packetparser.o poly1305.o \
+ poly1305_scalar32.o poly1305_scalar64.o porttostr.o randombytes.o randommod.o \
+ readall.o savesync.o sc25519.o scp384.o sig.o ssh.o sshcrypto.o \
+ sshcrypto_cipher.o sshcrypto_cipher_chachapoly.o sshcrypto_kex.o \
  sshcrypto_kex_curve25519.o sshcrypto_kex_sntrup761x25519.o sshcrypto_key.o \
  sshcrypto_key_ed25519.o str.o stringparser.o subprocess_auth.o \
  subprocess_sign.o tinysshd.o trymlock.o uint16_optblocker.o uint32_optblocker.o \
@@ -85,7 +85,7 @@ _tinysshd-speed.o: _tinysshd-speed.c sig.h crypto.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h crypto_dh_nistp384.h \
  nistp384.h crypto_hash_sha384.h crypto_sign_nistp384.h \
@@ -181,16 +181,6 @@ crypto_kem_sntrup761x25519.o: crypto_kem_sntrup761x25519.c cleanup.h \
  crypto_kem_sntrup761x25519.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_kem_sntrup761x25519.c
 
-crypto_onetimeauth_poly1305_lib1305.o: \
- crypto_onetimeauth_poly1305_lib1305.c haslib1305.h
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_onetimeauth_poly1305_lib1305.c
-
-crypto_onetimeauth_poly1305_tinyssh.o: \
- crypto_onetimeauth_poly1305_tinyssh.c crypto_onetimeauth_poly1305.h \
- haslib1305.h cryptoint/crypto_int16.h cryptoint/crypto_uint32.h \
- cryptoint/crypto_uint64.h
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c crypto_onetimeauth_poly1305_tinyssh.c
-
 crypto_scalarmult_curve25519.o: crypto_scalarmult_curve25519.c cleanup.h \
  fe25519.h fe.h cryptoint/crypto_uint32.h cryptoint/crypto_uint64.h \
  cryptoint/crypto_uint8.h crypto_scalarmult_curve25519.h
@@ -281,7 +271,7 @@ global.o: global.c newenv.h channel.h cryptoint/crypto_uint32.h iptostr.h \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h purge.h cleanup.h \
  trymlock.h global.h
@@ -328,7 +318,7 @@ main_tinysshd.o: main_tinysshd.c sig.h blocking.h ssh.h purge.h cleanup.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
  account.h channel.h iptostr.h porttostr.h log.h subprocess.h global.h \
@@ -343,7 +333,7 @@ main_tinysshd_makekey.o: main_tinysshd_makekey.c savesync.h log.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h global.h die.h main.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c main_tinysshd_makekey.c
@@ -356,7 +346,7 @@ main_tinysshd_printkey.o: main_tinysshd_printkey.c e.h load.h sshcrypto.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h global.h log.h writeall.h \
  die.h main.h
@@ -395,7 +385,7 @@ packet.o: packet.c purge.h cleanup.h trymlock.h packet.h buf.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
  account.h channel.h iptostr.h porttostr.h
@@ -410,7 +400,7 @@ packet_auth.o: packet_auth.c buf.h cryptoint/crypto_uint8.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h bug.h global.h log.h \
  purge.h cleanup.h packet.h channel.h iptostr.h porttostr.h
@@ -425,7 +415,7 @@ packet_channel_open.o: packet_channel_open.c buf.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
  account.h channel.h iptostr.h porttostr.h
@@ -441,7 +431,7 @@ packet_channel_recv.o: packet_channel_recv.c bug.h global.h e.h log.h \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_channel_recv.c
@@ -455,7 +445,7 @@ packet_channel_request.o: packet_channel_request.c buf.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
  account.h channel.h iptostr.h porttostr.h
@@ -470,7 +460,7 @@ packet_channel_send.o: packet_channel_send.c bug.h global.h e.h log.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_channel_send.c
@@ -484,7 +474,7 @@ packet_get.o: packet_get.c byte.h e.h bug.h global.h log.h \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h numtostr.h packet.h \
  limit.h haslimits.h account.h channel.h iptostr.h porttostr.h
@@ -499,7 +489,7 @@ packet_global_request.o: packet_global_request.c buf.h \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
  account.h channel.h iptostr.h porttostr.h packetparser.h ssh.h
@@ -514,7 +504,7 @@ packet_hello.o: packet_hello.c buf.h cryptoint/crypto_uint8.h \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
  account.h channel.h iptostr.h porttostr.h
@@ -528,7 +518,7 @@ packet_kex.o: packet_kex.c buf.h cryptoint/crypto_uint8.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h packetparser.h bug.h \
  global.h e.h log.h packet.h limit.h haslimits.h account.h channel.h \
@@ -543,7 +533,7 @@ packet_kexdh.o: packet_kexdh.c buf.h cryptoint/crypto_uint8.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h packetparser.h bug.h \
  global.h log.h purge.h cleanup.h subprocess.h account.h limit.h \
@@ -558,7 +548,7 @@ packet_put.o: packet_put.c cryptoint/crypto_uint32.h buf.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h ssh.h packet.h limit.h \
  haslimits.h account.h channel.h iptostr.h porttostr.h
@@ -572,7 +562,7 @@ packet_recv.o: packet_recv.c e.h buf.h cryptoint/crypto_uint8.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
  account.h channel.h iptostr.h porttostr.h
@@ -586,7 +576,7 @@ packet_send.o: packet_send.c writeall.h e.h byte.h purge.h cleanup.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
  account.h channel.h iptostr.h porttostr.h
@@ -601,7 +591,7 @@ packet_unimplemented.o: packet_unimplemented.c buf.h \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
  account.h channel.h iptostr.h porttostr.h
@@ -610,6 +600,17 @@ packet_unimplemented.o: packet_unimplemented.c buf.h \
 packetparser.o: packetparser.c e.h cryptoint/crypto_uint32.h bug.h \
  global.h log.h byte.h packetparser.h cryptoint/crypto_uint8.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packetparser.c
+
+poly1305.o: poly1305.c poly1305.h haslib1305.h crypto_verify_16.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c poly1305.c
+
+poly1305_scalar32.o: poly1305_scalar32.c poly1305.h haslib1305.h \
+ cryptoint/crypto_uint32.h cryptoint/crypto_uint64.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c poly1305_scalar32.c
+
+poly1305_scalar64.o: poly1305_scalar64.c poly1305.h haslib1305.h \
+ cryptoint/crypto_uint64.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c poly1305_scalar64.c
 
 porttostr.o: porttostr.c cryptoint/crypto_uint16.h porttostr.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c porttostr.c
@@ -648,7 +649,7 @@ sshcrypto.o: sshcrypto.c purge.h cleanup.h bug.h global.h e.h log.h str.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c sshcrypto.c
@@ -661,7 +662,7 @@ sshcrypto_cipher.o: sshcrypto_cipher.c crypto.h cryptoint/crypto_int16.h \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h stringparser.h e.h log.h \
  bug.h global.h str.h byte.h packet.h buf.h sshcrypto.h limit.h \
@@ -677,7 +678,7 @@ sshcrypto_cipher_chachapoly.o: sshcrypto_cipher_chachapoly.c \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h bug.h global.h log.h \
  packet.h limit.h haslimits.h account.h channel.h iptostr.h porttostr.h
@@ -691,7 +692,7 @@ sshcrypto_kex.o: sshcrypto_kex.c crypto.h cryptoint/crypto_int16.h \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h stringparser.h str.h \
  byte.h e.h log.h bug.h global.h sshcrypto.h buf.h
@@ -705,7 +706,7 @@ sshcrypto_kex_curve25519.o: sshcrypto_kex_curve25519.c buf.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h purge.h cleanup.h \
  sshcrypto.h
@@ -719,7 +720,7 @@ sshcrypto_kex_sntrup761x25519.o: sshcrypto_kex_sntrup761x25519.c buf.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h sshcrypto.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c sshcrypto_kex_sntrup761x25519.c
@@ -732,7 +733,7 @@ sshcrypto_key.o: sshcrypto_key.c crypto.h cryptoint/crypto_int16.h \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h packetparser.h \
  stringparser.h str.h byte.h e.h log.h bug.h global.h purge.h cleanup.h \
@@ -747,7 +748,7 @@ sshcrypto_key_ed25519.o: sshcrypto_key_ed25519.c crypto.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h packetparser.h buf.h \
  byte.h str.h purge.h cleanup.h sshcrypto.h
@@ -769,7 +770,7 @@ subprocess_auth.o: subprocess_auth.c str.h open.h dropuidgid.h global.h \
  haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
  crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
  haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h getln.h bug.h limit.h \
  haslimits.h subprocess.h account.h
@@ -784,7 +785,7 @@ subprocess_sign.o: subprocess_sign.c load.h log.h open.h writeall.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h subprocess.h account.h \
  limit.h haslimits.h

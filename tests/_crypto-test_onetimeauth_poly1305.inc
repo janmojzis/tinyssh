@@ -20,11 +20,10 @@ static const char *onetimeauth_poly1305_checksums[] = {
     "d31323d65ade3ad4f87a77aef4c31e87c3aecf32087f2706cf43f81b3b0868b9",
 };
 
-static int (*crypto_onetimeauth)(unsigned char *, const unsigned char *,
-                                 unsigned long long, const unsigned char *);
+static void (*crypto_onetimeauth)(unsigned char *, const unsigned char *,
+                                  long long, const unsigned char *);
 static int (*crypto_onetimeauth_verify)(const unsigned char *,
-                                        const unsigned char *,
-                                        unsigned long long,
+                                        const unsigned char *, long long,
                                         const unsigned char *);
 #define crypto_onetimeauth_BYTES crypto_onetimeauth_poly1305_BYTES
 #define crypto_onetimeauth_KEYBYTES crypto_onetimeauth_poly1305_KEYBYTES

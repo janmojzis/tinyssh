@@ -12,6 +12,7 @@
 - packet_auth: refuse an authorization at a random time 10 to 20 ms after its start (ANT-2026-8UFPG7U9)
 - channel: reset signal actions and mask in the session child (ANT-2026-F5NL74C6)
 - cleanup: tests-plan.md file removed
+- poly1305: new int. scalar32/scalar64 implementations
 
 ### 20261101
 - Extracted portable `p_openpty()` and `p_login_tty()` helpers from PTY session setup.

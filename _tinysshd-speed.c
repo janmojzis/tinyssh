@@ -134,8 +134,7 @@ int main(void) {
     flagtimeout = 0;
     count = 0;
     while (!flagtimeout) {
-        if (crypto_onetimeauth_poly1305(a, space, sizeof space, k) != 0)
-            return 111;
+        crypto_onetimeauth_poly1305(a, space, sizeof space, k);
         ++count;
     }
     printf("crypto_onetimeauth_poly1305: %lld MB/s (%s, %s)\n", count / 100,
