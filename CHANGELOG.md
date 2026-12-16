@@ -8,7 +8,7 @@
 - subprocess_auth: run the authorized_keys helper in a session of its own (ANT-2026-1ZJ923EX)
 - subprocess_auth: stop checking the path at the first unsafe directory (ANT-2026-8151QAQY)
 - dropuidgid: change groups whenever the user ID is changed (ANT-2026-AY2FN0TD)
-- channel_droppriv: refuse the session if the user name now belongs to another UID (ANT-2026-GOJJG725)
+- channel_droppriv: refuse the session if the user name now belongs to another UID, use pw_name in the login record and MAIL (ANT-2026-GOJJG725, ANT-2026-MVJM9OCX)
 - packet_auth: refuse an authorization at a random time 10 to 20 ms after its start (ANT-2026-8UFPG7U9)
 - channel: reset signal actions and mask in the session child (ANT-2026-F5NL74C6)
 - cleanup: tests-plan.md file removed
