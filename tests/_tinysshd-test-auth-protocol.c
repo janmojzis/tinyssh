@@ -8,6 +8,7 @@ Public domain.
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <time.h>
 #include "buf.h"
 #include "crypto_uint32.h"
 #include "global.h"
@@ -106,6 +107,68 @@ static int rejectmethod(const char *method) {
         _exit(0);
     }
     return waitstatus(pid, 0);
+}
+
+static long long nanoseconds(void) {
+    struct timespec t;
+    if (clock_gettime(CLOCK_MONOTONIC, &t) == -1) return -1;
+    return t.tv_sec * 1000000000LL + t.tv_nsec;
+}
+
+/* a refused authorization takes 10 to 20 ms */
+static int refusaldelay(const char *user, long long *t) {
+    unsigned char space1[GLOBAL_BSIZE];
+    unsigned char space2[GLOBAL_BSIZE];
+    struct buf b1, b2;
+    int fd[2];
+    pid_t pid;
+
+    if (pipe(fd) == -1) return 0;
+    pid = fork();
+    if (pid == -1) return 0;
+    if (pid == 0) {
+        long long start;
+        int ret;
+
+        close(fd[0]);
+        childinit(&b1, space1, &b2, space2);
+        service("ssh-userauth", 0);
+        auth((const unsigned char *) user, str_len(user), "ssh-connection",
+             "none", 0);
+        disconnectpacket();
+        start = nanoseconds();
+        ret = packet_auth(&b1, &b2, 1);
+        start = nanoseconds() - start;
+        if (ret || packet.sendpacketid != 2 || packet.receivepacketid != 3)
+            _exit(100);
+        if (write(fd[1], &start, sizeof start) != sizeof start) _exit(101);
+        _exit(0);
+    }
+    close(fd[1]);
+    if (read(fd[0], t, sizeof *t) != sizeof *t) *t = -1;
+    close(fd[0]);
+    if (!waitstatus(pid, 0)) return 0;
+    return *t >= 10000000LL && *t < 1000000000LL;
+}
+
+static int refusaldelays(void) {
+    long long i, t, min = -1, max = -1;
+    struct passwd *pw;
+    const char *other;
+
+    /* an account of another UID than ours */
+    pw = getpwuid(geteuid() == 0 ? 1 : 0);
+    if (!pw) return 0;
+    other = pw->pw_name;
+
+    for (i = 0; i < 20; ++i) {
+        if (!refusaldelay((i & 1) ? other : "tinyssh-no-such-account", &t))
+            return 0;
+        if (min == -1 || t < min) min = t;
+        if (max == -1 || t > max) max = t;
+    }
+    /* at a random time */
+    return max - min > 1000000LL;
 }
 
 static int noneauthorized(void) {
@@ -274,5 +337,6 @@ int main(void) {
     if (!unexpected(SSH_MSG_KEXINIT, 0, 0)) ok = 0;
     if (!unexpected(SSH_MSG_KEXINIT, 1, 0)) ok = 0;
     if (!attemptlimit()) ok = 0;
+    if (!refusaldelays()) ok = 0;
     return ok ? 0 : 111;
 }

@@ -6,9 +6,11 @@ Public domain.
 */
 
 #include <unistd.h>
+#include <time.h>
 #include "buf.h"
 #include "byte.h"
 #include "account.h"
+#include "randommod.h"
 #include "ssh.h"
 #include "e.h"
 #include "str.h"
@@ -32,6 +34,31 @@ static int packet_disconnect_(struct buf *b, crypto_uint32 reason,
     return packet_sendall();
 }
 
+static long long monotonictime(void) {
+
+    struct timespec t;
+
+    if (clock_gettime(CLOCK_MONOTONIC, &t) == -1) return -1;
+    return t.tv_sec * 1000000000LL + t.tv_nsec;
+}
+
+static void refusalsleep(long long start, long long delay) {
+
+    struct timespec t;
+    long long now;
+
+    now = monotonictime();
+    if (start == -1 || now == -1) return;
+    while (start + delay < now && delay < 1000000000000LL) delay *= 2;
+
+    while (now != -1 && now < start + delay) {
+        t.tv_sec = (start + delay - now) / 1000000000LL;
+        t.tv_nsec = (start + delay - now) % 1000000000LL;
+        nanosleep(&t, 0);
+        now = monotonictime();
+    }
+}
+
 #define AUTH_NONE 1
 #define AUTH_PUBLICKEY 2
 
@@ -39,6 +66,7 @@ int packet_auth(struct buf *b, struct buf *b2, int flagnoneauth) {
 
     crypto_uint8 ch, flagsignature;
     int method;
+    long long start = 0;
     long long pos, i, count, sign_bytes = 0;
     crypto_uint32 len;
     const char *pkname;
@@ -210,6 +238,7 @@ int packet_auth(struct buf *b, struct buf *b2, int flagnoneauth) {
 
         /* authorize user */
         if (method) {
+            start = monotonictime();
             if (!account_get(&packet.account, packet.name)) {
                 log_w3("auth: account ", packet.name, ": not exist");
             }
@@ -230,6 +259,11 @@ int packet_auth(struct buf *b, struct buf *b2, int flagnoneauth) {
 
         /* reject */
         byte_zero(&packet.account, sizeof packet.account);
+        if (method) {
+            /* refuse 10 to 20 ms after the start, whatever the reason,
+               the time is doubled until it is past the time already spent */
+            refusalsleep(start, 10000000LL + randommod(10000001LL));
+        }
         log_d5("auth: ", packet.name, ": ", pkname, " rejected");
         buf_purge(b);
         buf_putnum8(b, SSH_MSG_USERAUTH_FAILURE);

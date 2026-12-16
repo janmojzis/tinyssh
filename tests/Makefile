@@ -632,9 +632,9 @@ packet.o: packet.c purge.h cleanup.h trymlock.h packet.h buf.h \
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet.c
 
 packet_auth.o: packet_auth.c buf.h ../cryptoint/crypto_uint8.h \
- ../cryptoint/crypto_uint32.h byte.h account.h limit.h haslimits.h ssh.h e.h \
- str.h packetparser.h subprocess.h sshcrypto.h crypto.h \
- ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
+ ../cryptoint/crypto_uint32.h byte.h account.h limit.h haslimits.h \
+ randommod.h ssh.h e.h str.h packetparser.h subprocess.h sshcrypto.h \
+ crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
  ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
  crypto_verify_32.h haslibrandombytes.h randombytes.h \
