@@ -7,20 +7,20 @@ ifeq ($(shell uname -s),Darwin)
 CFLAGS += -Wno-deprecated-declarations
 endif
 
-PROGRAMS=_tinysshd-printkex _tinysshd-test-auth-protocol _tinysshd-test-channel-early-eof _tinysshd-test-channel-flow _tinysshd-test-channel-protocol _tinysshd-test-closefrom _tinysshd-test-global-request _tinysshd-test-hello1 _tinysshd-test-hello2 _tinysshd-test-ignore _tinysshd-test-kex-protocol _tinysshd-test-kex1 _tinysshd-test-kex2 _tinysshd-test-packet _tinysshd-test-pty _tinysshd-test-rekey-protocol _tinysshd-test-sequence _tinysshd-test-sig _tinysshd-unauthenticated test-crypto tinysshd _tinysshd-test-log _tinysshd-test-kex-loworder
+PROGRAMS= _tinysshd-printkex _tinysshd-test-auth-protocol _tinysshd-test-channel-early-eof _tinysshd-test-channel-flow _tinysshd-test-channel-protocol _tinysshd-test-closefrom _tinysshd-test-global-request _tinysshd-test-hello1 _tinysshd-test-hello2 _tinysshd-test-ignore _tinysshd-test-kex-loworder _tinysshd-test-kex-protocol _tinysshd-test-kex1 _tinysshd-test-kex2 _tinysshd-test-log _tinysshd-test-packet _tinysshd-test-pty _tinysshd-test-rekey-protocol _tinysshd-test-sequence _tinysshd-test-sig _tinysshd-unauthenticated test-crypto tinysshd
+SSHPROGRAMS=_tinysshd-test-session-id
 LINKS=tinysshd-makekey tinysshd-printkey
 SSHLINKS=tinysshnoneauthd
-SSHPROGRAMS=_tinysshd-test-session-id
-OBJECTS= account.o blocking.o buf.o byte.o channel.o channel_drop.o channel_fork.o channel_forkpty.o channel_subsystem.o cleanup.o coe.o connectioninfo.o crypto_dh_x25519.o crypto_hash_sha256.o crypto_hash_sha512_lib25519.o crypto_hash_sha512_tinyssh.o crypto_kem_sntrup761_libntruprime.o crypto_kem_sntrup761_tinyssh.o crypto_kem_sntrup761x25519.o crypto_scalarmult_curve25519.o crypto_sign_ed25519_lib25519.o crypto_sign_ed25519_tinyssh.o crypto_sort_uint32.o crypto_stream_chacha20.o crypto_verify_16.o crypto_verify_32.o crypto_xof_shake128.o crypto_xof_shake256.o die.o dropuidgid.o e.o env.o fe.o fe25519.o ge25519.o getln.o global.o int16_optblocker.o int32_optblocker.o int64_optblocker.o int8_optblocker.o iptostr.o load.o log.o loginshell.o logsys.o main_tinysshd.o main_tinysshd_makekey.o main_tinysshd_printkey.o newenv.o numtostr.o open.o p_closefrom.o p_login_tty.o p_openpty.o packet.o packet_auth.o packet_channel_open.o packet_channel_recv.o packet_channel_request.o packet_channel_send.o packet_get.o packet_global_request.o packet_hello.o packet_kex.o packet_kexdh.o packet_put.o packet_recv.o packet_send.o packet_unimplemented.o packetparser.o porttostr.o randommod.o readall.o savesync.o sc25519.o sig.o ssh.o sshcrypto.o sshcrypto_cipher.o sshcrypto_cipher_chachapoly.o sshcrypto_kex.o sshcrypto_kex_curve25519.o sshcrypto_kex_sntrup761x25519.o sshcrypto_key.o sshcrypto_key_ed25519.o str.o stringparser.o subprocess_auth.o subprocess_sign.o trymlock.o uint16_optblocker.o uint32_optblocker.o uint64_optblocker.o uint8_optblocker.o writeall.o crypto_hash_sha384.o crypto_verify_48.o crypto_verify_96.o fep384.o gep384.o nistp384.o scp384.o poly1305.o poly1305_scalar32.o poly1305_scalar64.o
-ALLOBJECTS= account.o _tinysshd-printkex.o _tinysshd-test-auth-protocol.o _tinysshd-test-channel-early-eof.o _tinysshd-test-channel-flow.o _tinysshd-test-channel-protocol.o _tinysshd-test-closefrom.o _tinysshd-test-global-request.o _tinysshd-test-hello1.o _tinysshd-test-hello2.o _tinysshd-test-ignore.o _tinysshd-test-kex-protocol.o _tinysshd-test-kex1.o _tinysshd-test-kex2.o _tinysshd-test-packet.o _tinysshd-test-pty.o _tinysshd-test-rekey-protocol.o _tinysshd-test-sequence.o _tinysshd-unauthenticated.o blocking.o buf.o byte.o channel.o channel_drop.o channel_fork.o channel_forkpty.o channel_subsystem.o cleanup.o coe.o connectioninfo.o crypto_dh_x25519.o crypto_hash_sha256.o crypto_hash_sha512_lib25519.o crypto_hash_sha512_tinyssh.o crypto_kem_sntrup761_libntruprime.o crypto_kem_sntrup761_tinyssh.o crypto_kem_sntrup761x25519.o crypto_scalarmult_curve25519.o crypto_sign_ed25519_lib25519.o crypto_sign_ed25519_tinyssh.o crypto_sort_uint32.o crypto_stream_chacha20.o crypto_verify_16.o crypto_verify_32.o crypto_xof_shake128.o crypto_xof_shake256.o die.o dropuidgid.o e.o env.o fe.o fe25519.o ge25519.o getln.o global.o hasclosefrom.o haslib1305.o haslib25519.o haslibntruprime.o haslibrandombytes.o haslibutilh.o haslimits.o haslogintty.o hasopenpty.o hasutilh.o hasutmp.o hasutmpaddrv6.o hasutmphost.o hasutmploginlogout.o hasutmplogwtmp.o hasutmpname.o hasutmppid.o hasutmptime.o hasutmptv.o hasutmptype.o hasutmpuser.o hasutmpx.o hasutmpxaddrv6.o hasutmpxsyslen.o hasutmpxupdwtmpx.o hasvalgrind.o int16_optblocker.o int32_optblocker.o int64_optblocker.o int8_optblocker.o iptostr.o load.o log.o loginshell.o logsys.o main_tinysshd.o main_tinysshd_makekey.o main_tinysshd_printkey.o newenv.o numtostr.o open.o p_closefrom.o p_login_tty.o p_openpty.o packet.o packet_auth.o packet_channel_open.o packet_channel_recv.o packet_channel_request.o packet_channel_send.o packet_get.o packet_global_request.o packet_hello.o packet_kex.o packet_kexdh.o packet_put.o packet_recv.o packet_send.o packet_unimplemented.o packetparser.o porttostr.o randombytes.o randommod.o readall.o savesync.o sc25519.o sig.o ssh.o sshcrypto.o sshcrypto_cipher.o sshcrypto_cipher_chachapoly.o sshcrypto_kex.o sshcrypto_kex_curve25519.o sshcrypto_kex_sntrup761x25519.o sshcrypto_key.o sshcrypto_key_ed25519.o str.o stringparser.o subprocess_auth.o subprocess_sign.o test-crypto.o tinysshd.o trymlock.o uint16_optblocker.o uint32_optblocker.o uint64_optblocker.o uint8_optblocker.o writeall.o _tinysshd-test-log.o _tinysshd-test-kex-loworder.o crypto_hash_sha384.o crypto_verify_48.o crypto_verify_96.o fep384.o gep384.o nistp384.o scp384.o poly1305.o poly1305_scalar32.o poly1305_scalar64.o
+OBJECTS= account.o blocking.o buf.o byte.o channel.o channel_drop.o channel_fork.o channel_forkpty.o channel_subsystem.o cleanup.o coe.o connectioninfo.o crypto_dh_x25519.o crypto_hash_sha256.o crypto_hash_sha384.o crypto_hash_sha512_lib25519.o crypto_hash_sha512_tinyssh.o crypto_kem_sntrup761_libntruprime.o crypto_kem_sntrup761_tinyssh.o crypto_kem_sntrup761x25519.o crypto_scalarmult_curve25519.o crypto_sign_ed25519_lib25519.o crypto_sign_ed25519_tinyssh.o crypto_sort_uint32.o crypto_stream_chacha20.o crypto_verify_16.o crypto_verify_32.o crypto_verify_48.o crypto_verify_96.o crypto_xof_shake128.o crypto_xof_shake256.o die.o dropuidgid.o e.o env.o fe.o fe25519.o fep384.o ge25519.o gep384.o getln.o global.o int16_optblocker.o int32_optblocker.o int64_optblocker.o int8_optblocker.o iptostr.o load.o log.o loginshell.o logsys.o main_tinysshd.o main_tinysshd_makekey.o main_tinysshd_printkey.o newenv.o nistp384.o numtostr.o open.o p_closefrom.o p_login_tty.o p_openpty.o packet.o packet_auth.o packet_channel_open.o packet_channel_recv.o packet_channel_request.o packet_channel_send.o packet_get.o packet_global_request.o packet_hello.o packet_kex.o packet_kexdh.o packet_put.o packet_recv.o packet_send.o packet_unimplemented.o packetparser.o poly1305.o poly1305_scalar32.o poly1305_scalar64.o porttostr.o randommod.o readall.o savesync.o sc25519.o scp384.o sig.o ssh.o sshcrypto.o sshcrypto_cipher.o sshcrypto_cipher_chachapoly.o sshcrypto_kex.o sshcrypto_kex_curve25519.o sshcrypto_kex_sntrup761x25519.o sshcrypto_key.o sshcrypto_key_ed25519.o str.o stringparser.o subprocess_auth.o subprocess_sign.o trymlock.o uint16_optblocker.o uint32_optblocker.o uint64_optblocker.o uint8_optblocker.o writeall.o
+ALLOBJECTS= _tinysshd-printkex.o _tinysshd-test-auth-protocol.o _tinysshd-test-channel-early-eof.o _tinysshd-test-channel-flow.o _tinysshd-test-channel-protocol.o _tinysshd-test-closefrom.o _tinysshd-test-global-request.o _tinysshd-test-hello1.o _tinysshd-test-hello2.o _tinysshd-test-ignore.o _tinysshd-test-kex-loworder.o _tinysshd-test-kex-protocol.o _tinysshd-test-kex1.o _tinysshd-test-kex2.o _tinysshd-test-log.o _tinysshd-test-packet.o _tinysshd-test-pty.o _tinysshd-test-rekey-protocol.o _tinysshd-test-sequence.o _tinysshd-test-session-id.o _tinysshd-test-sig.o _tinysshd-unauthenticated.o account.o blocking.o buf.o byte.o channel.o channel_drop.o channel_fork.o channel_forkpty.o channel_subsystem.o cleanup.o coe.o connectioninfo.o crypto_dh_x25519.o crypto_hash_sha256.o crypto_hash_sha384.o crypto_hash_sha512_lib25519.o crypto_hash_sha512_tinyssh.o crypto_kem_sntrup761_libntruprime.o crypto_kem_sntrup761_tinyssh.o crypto_kem_sntrup761x25519.o crypto_scalarmult_curve25519.o crypto_sign_ed25519_lib25519.o crypto_sign_ed25519_tinyssh.o crypto_sort_uint32.o crypto_stream_chacha20.o crypto_verify_16.o crypto_verify_32.o crypto_verify_48.o crypto_verify_96.o crypto_xof_shake128.o crypto_xof_shake256.o die.o dropuidgid.o e.o env.o fe.o fe25519.o fep384.o ge25519.o gep384.o getln.o global.o hasclosefrom.o haslib1305.o haslib25519.o haslibntruprime.o haslibrandombytes.o haslibutilh.o haslimits.o haslogintty.o hasmlock.o hasopenpty.o hasutilh.o hasutmp.o hasutmpaddrv6.o hasutmphost.o hasutmploginlogout.o hasutmplogwtmp.o hasutmpname.o hasutmppid.o hasutmptime.o hasutmptv.o hasutmptype.o hasutmpuser.o hasutmpx.o hasutmpxaddrv6.o hasutmpxsyslen.o hasutmpxupdwtmpx.o hasvalgrind.o int16_optblocker.o int32_optblocker.o int64_optblocker.o int8_optblocker.o iptostr.o load.o log.o loginshell.o logsys.o main_tinysshd.o main_tinysshd_makekey.o main_tinysshd_printkey.o newenv.o nistp384.o numtostr.o open.o p_closefrom.o p_login_tty.o p_openpty.o packet.o packet_auth.o packet_channel_open.o packet_channel_recv.o packet_channel_request.o packet_channel_send.o packet_get.o packet_global_request.o packet_hello.o packet_kex.o packet_kexdh.o packet_put.o packet_recv.o packet_send.o packet_unimplemented.o packetparser.o poly1305.o poly1305_scalar32.o poly1305_scalar64.o porttostr.o randombytes.o randommod.o readall.o savesync.o sc25519.o scp384.o sig.o ssh.o sshcrypto.o sshcrypto_cipher.o sshcrypto_cipher_chachapoly.o sshcrypto_kex.o sshcrypto_kex_curve25519.o sshcrypto_kex_session_id.o sshcrypto_kex_sntrup761x25519.o sshcrypto_key.o sshcrypto_key_ed25519.o str.o stringparser.o subprocess_auth.o subprocess_sign.o test-crypto.o tinysshd.o trymlock.o uint16_optblocker.o uint32_optblocker.o uint64_optblocker.o uint8_optblocker.o writeall.o
 AUTOHEADERS= hasclosefrom.h haslib1305.h haslib25519.h haslibntruprime.h haslibrandombytes.h haslibutilh.h haslimits.h haslogintty.h hasmlock.h hasopenpty.h hasutilh.h hasutmp.h hasutmpaddrv6.h hasutmphost.h hasutmploginlogout.h hasutmplogwtmp.h hasutmpname.h hasutmppid.h hasutmptime.h hasutmptv.h hasutmptype.h hasutmpuser.h hasutmpx.h hasutmpxaddrv6.h hasutmpxsyslen.h hasutmpxupdwtmpx.h hasvalgrind.h
-TESTOUT= test-auth-protocol.out test-channel-early-eof.out test-channel-flow.out test-channel-protocol.out test-closefrom.out test-crypto-dh.out test-crypto-hash.out test-crypto-kem.out test-crypto-onetimeauth.out test-crypto-sign.out test-crypto-sort.out test-crypto-verify.out test-kex-protocol.out test-packet-global-request.out test-packet-protocol.out test-packet-sequence.out test-pty.out test-rekey-protocol.out test-signal-handlers.out test-subsystem-options.out test-tinysshd-ignore.out test-tinysshd-makekey.out test-tinysshd-printkey.out test-tinysshd.out test-log.out test-kex-loworder.out
-TESTS= test-auth-protocol.sh test-channel-early-eof.sh test-channel-flow.sh test-channel-protocol.sh test-closefrom.sh test-crypto-dh.sh test-crypto-hash.sh test-crypto-kem.sh test-crypto-onetimeauth.sh test-crypto-sign.sh test-crypto-sort.sh test-crypto-verify.sh test-kex-protocol.sh test-packet-global-request.sh test-packet-protocol.sh test-packet-sequence.sh test-pty.sh test-rekey-protocol.sh test-signal-handlers.sh test-subsystem-options.sh test-tinysshd-ignore.sh test-tinysshd-makekey.sh test-tinysshd-printkey.sh test-tinysshd.sh test-log.sh test-kex-loworder.sh
-SSHTESTS=test-forced-command-env.sh test-session-id-rekey.sh test-session-no-pty.sh test-pty-hangup.sh test-channel-close-pending.sh test-session-signals.sh
+TESTOUT= test-auth-protocol.out test-channel-early-eof.out test-channel-flow.out test-channel-protocol.out test-closefrom.out test-crypto-dh.out test-crypto-hash.out test-crypto-kem.out test-crypto-onetimeauth.out test-crypto-sign.out test-crypto-sort.out test-crypto-verify.out test-kex-loworder.out test-kex-protocol.out test-log.out test-packet-global-request.out test-packet-protocol.out test-packet-sequence.out test-pty.out test-rekey-protocol.out test-signal-handlers.out test-subsystem-options.out test-tinysshd-ignore.out test-tinysshd-makekey.out test-tinysshd-printkey.out test-tinysshd.out
+TESTS= test-auth-protocol.sh test-channel-early-eof.sh test-channel-flow.sh test-channel-protocol.sh test-closefrom.sh test-crypto-dh.sh test-crypto-hash.sh test-crypto-kem.sh test-crypto-onetimeauth.sh test-crypto-sign.sh test-crypto-sort.sh test-crypto-verify.sh test-kex-loworder.sh test-kex-protocol.sh test-log.sh test-packet-global-request.sh test-packet-protocol.sh test-packet-sequence.sh test-pty.sh test-rekey-protocol.sh test-signal-handlers.sh test-subsystem-options.sh test-tinysshd-ignore.sh test-tinysshd-makekey.sh test-tinysshd-printkey.sh test-tinysshd.sh
+SSHTESTS= test-channel-close-pending.sh test-forced-command-env.sh test-pty-hangup.sh test-session-id-rekey.sh test-session-no-pty.sh test-session-signals.sh
 
 all: $(AUTOHEADERS) $(PROGRAMS) $(LINKS)
 
-_tinysshd-printkex.o: _tinysshd-printkex.c log.h packet.h buf.h \
+_tinysshd-printkex.o: _tinysshd-printkex.c sig.h log.h packet.h buf.h \
  ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h sshcrypto.h \
  crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
@@ -31,7 +31,8 @@ _tinysshd-printkex.o: _tinysshd-printkex.c log.h packet.h buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h ssh.h bug.h global.h e.h packetparser.h
+ account.h channel.h iptostr.h porttostr.h ssh.h bug.h global.h e.h \
+ packetparser.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-printkex.c
 
 _tinysshd-test-auth-protocol.o: _tinysshd-test-auth-protocol.c buf.h \
@@ -51,35 +52,37 @@ _tinysshd-test-auth-protocol.o: _tinysshd-test-auth-protocol.c buf.h \
 
 _tinysshd-test-channel-early-eof.o: _tinysshd-test-channel-early-eof.c \
  channel.h ../cryptoint/crypto_uint32.h iptostr.h porttostr.h limit.h \
- haslimits.h global.h
+ haslimits.h account.h global.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-channel-early-eof.c
 
 _tinysshd-test-channel-flow.o: _tinysshd-test-channel-flow.c buf.h \
  ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h channel.h \
- iptostr.h porttostr.h limit.h haslimits.h global.h packet.h sshcrypto.h \
- crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
- ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
- crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
- crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
- crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
+ iptostr.h porttostr.h limit.h haslimits.h account.h global.h packet.h \
+ sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
+ ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
+ ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
+ ../cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
+ haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
+ crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
+ haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h ssh.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-channel-flow.c
 
 _tinysshd-test-channel-protocol.o: _tinysshd-test-channel-protocol.c \
- buf.h ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h channel.h \
- iptostr.h porttostr.h limit.h haslimits.h global.h packet.h sshcrypto.h \
- crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
- ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
- crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
- crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
- crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
+ account.h limit.h haslimits.h buf.h ../cryptoint/crypto_uint8.h \
+ ../cryptoint/crypto_uint32.h channel.h iptostr.h porttostr.h global.h \
+ packet.h sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
+ ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
+ ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
+ ../cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
+ haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
+ crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
+ haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
- crypto_sort_uint32.h crypto_stream_chacha20.h ssh.h str.h account.h
+ crypto_sort_uint32.h crypto_stream_chacha20.h ssh.h str.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-channel-protocol.c
 
 _tinysshd-test-closefrom.o: _tinysshd-test-closefrom.c e.h p.h
@@ -97,24 +100,25 @@ _tinysshd-test-global-request.o: _tinysshd-test-global-request.c buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h ssh.h
+ account.h channel.h iptostr.h porttostr.h ssh.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-global-request.c
 
-_tinysshd-test-hello1.o: _tinysshd-test-hello1.c
+_tinysshd-test-hello1.o: _tinysshd-test-hello1.c sig.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-hello1.c
 
-_tinysshd-test-hello2.o: _tinysshd-test-hello2.c log.h packet.h buf.h \
- ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h sshcrypto.h \
- crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
- ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
- crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
- crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
- crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
+_tinysshd-test-hello2.o: _tinysshd-test-hello2.c sig.h log.h packet.h \
+ buf.h ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h \
+ sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
+ ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
+ ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
+ ../cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
+ haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
+ crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
+ haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h global.h str.h writeall.h
+ account.h channel.h iptostr.h porttostr.h global.h str.h writeall.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-hello2.c
 
 _tinysshd-test-ignore.o: _tinysshd-test-ignore.c buf.h \
@@ -129,8 +133,21 @@ _tinysshd-test-ignore.o: _tinysshd-test-ignore.c buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h ssh.h str.h
+ account.h channel.h iptostr.h porttostr.h ssh.h str.h sig.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-ignore.c
+
+_tinysshd-test-kex-loworder.o: _tinysshd-test-kex-loworder.c byte.h \
+ crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
+ ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint32.h \
+ ../cryptoint/crypto_uint64.h ../cryptoint/crypto_uint8.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
+ crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
+ crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
+ crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
+ crypto_sort_uint32.h crypto_stream_chacha20.h sshcrypto.h buf.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-kex-loworder.c
 
 _tinysshd-test-kex-protocol.o: _tinysshd-test-kex-protocol.c buf.h \
  ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h global.h \
@@ -144,10 +161,10 @@ _tinysshd-test-kex-protocol.o: _tinysshd-test-kex-protocol.c buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h ssh.h
+ account.h channel.h iptostr.h porttostr.h ssh.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-kex-protocol.c
 
-_tinysshd-test-kex1.o: _tinysshd-test-kex1.c log.h packet.h buf.h \
+_tinysshd-test-kex1.o: _tinysshd-test-kex1.c sig.h log.h packet.h buf.h \
  ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h sshcrypto.h \
  crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
@@ -158,10 +175,11 @@ _tinysshd-test-kex1.o: _tinysshd-test-kex1.c log.h packet.h buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h ssh.h bug.h global.h e.h packetparser.h
+ account.h channel.h iptostr.h porttostr.h ssh.h bug.h global.h e.h \
+ packetparser.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-kex1.c
 
-_tinysshd-test-kex2.o: _tinysshd-test-kex2.c log.h packet.h buf.h \
+_tinysshd-test-kex2.o: _tinysshd-test-kex2.c sig.h log.h packet.h buf.h \
  ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h sshcrypto.h \
  crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
@@ -172,8 +190,12 @@ _tinysshd-test-kex2.o: _tinysshd-test-kex2.c log.h packet.h buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h ssh.h bug.h global.h e.h packetparser.h
+ account.h channel.h iptostr.h porttostr.h ssh.h bug.h global.h e.h \
+ packetparser.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-kex2.c
+
+_tinysshd-test-log.o: _tinysshd-test-log.c log.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-log.c
 
 _tinysshd-test-packet.o: _tinysshd-test-packet.c buf.h \
  ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h global.h \
@@ -187,7 +209,7 @@ _tinysshd-test-packet.o: _tinysshd-test-packet.c buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h packetparser.h ssh.h
+ account.h channel.h iptostr.h porttostr.h packetparser.h ssh.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-packet.c
 
 _tinysshd-test-pty.o: _tinysshd-test-pty.c e.h p.h
@@ -195,8 +217,8 @@ _tinysshd-test-pty.o: _tinysshd-test-pty.c e.h p.h
 
 _tinysshd-test-rekey-protocol.o: _tinysshd-test-rekey-protocol.c buf.h \
  ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h byte.h \
- channel.h iptostr.h porttostr.h limit.h haslimits.h global.h packet.h \
- sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
+ channel.h iptostr.h porttostr.h limit.h haslimits.h account.h global.h \
+ packet.h sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
  ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
  ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
  ../cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
@@ -220,14 +242,17 @@ _tinysshd-test-sequence.o: _tinysshd-test-sequence.c buf.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h ssh.h
+ account.h channel.h iptostr.h porttostr.h ssh.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-sequence.c
+
+_tinysshd-test-session-id.o: _tinysshd-test-session-id.c main.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-session-id.c
 
 _tinysshd-test-sig.o: _tinysshd-test-sig.c sig.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-sig.c
 
-_tinysshd-unauthenticated.o: _tinysshd-unauthenticated.c log.h packet.h \
- buf.h ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h \
+_tinysshd-unauthenticated.o: _tinysshd-unauthenticated.c sig.h log.h \
+ packet.h buf.h ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h \
  sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
  ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
  ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
@@ -238,7 +263,8 @@ _tinysshd-unauthenticated.o: _tinysshd-unauthenticated.c log.h packet.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
- channel.h iptostr.h porttostr.h ssh.h bug.h global.h e.h packetparser.h
+ account.h channel.h iptostr.h porttostr.h ssh.h bug.h global.h e.h \
+ packetparser.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-unauthenticated.c
 
 account.o: account.c byte.h str.h e.h account.h limit.h haslimits.h
@@ -411,15 +437,15 @@ gep384.o: gep384.c cleanup.h fep384.h ../cryptoint/crypto_uint32.h \
 getln.o: getln.c e.h getln.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c getln.c
 
-global.o: global.c newenv.h channel.h ../cryptoint/crypto_uint32.h iptostr.h \
- porttostr.h limit.h haslimits.h account.h packet.h buf.h \
- ../cryptoint/crypto_uint8.h sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
- ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
- ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
- ../cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
- haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
- crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
- haslibntruprime.h crypto_kem_sntrup761x25519.h \
+global.o: global.c newenv.h channel.h ../cryptoint/crypto_uint32.h \
+ iptostr.h porttostr.h limit.h haslimits.h account.h packet.h buf.h \
+ ../cryptoint/crypto_uint8.h sshcrypto.h crypto.h \
+ ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
+ ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
+ crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h purge.h cleanup.h \
@@ -544,8 +570,8 @@ main_tinysshd.o: main_tinysshd.c sig.h blocking.h ssh.h purge.h cleanup.h \
  ../cryptoint/crypto_uint32.h packet.h sshcrypto.h crypto.h \
  ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
@@ -588,8 +614,9 @@ newenv.o: newenv.c e.h byte.h str.h purge.h cleanup.h bug.h global.h \
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c newenv.c
 
 nistp384.o: nistp384.c cleanup.h crypto_declassify.h hasvalgrind.h \
- crypto_hash_sha384.h crypto_verify_48.h crypto_verify_96.h gep384.h fep384.h ../cryptoint/crypto_uint32.h \
- ../cryptoint/crypto_uint64.h nistp384.h randombytes.h haslibrandombytes.h scp384.h
+ crypto_hash_sha384.h crypto_verify_48.h crypto_verify_96.h gep384.h \
+ fep384.h ../cryptoint/crypto_uint32.h ../cryptoint/crypto_uint64.h \
+ nistp384.h randombytes.h haslibrandombytes.h scp384.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c nistp384.c
 
 numtostr.o: numtostr.c numtostr.h
@@ -608,11 +635,11 @@ p_openpty.o: p_openpty.c hasopenpty.h p.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c p_openpty.c
 
 packet.o: packet.c purge.h cleanup.h trymlock.h packet.h buf.h \
- ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h sshcrypto.h crypto.h \
- ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
+ ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h sshcrypto.h \
+ crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
@@ -626,8 +653,8 @@ packet_auth.o: packet_auth.c buf.h ../cryptoint/crypto_uint8.h \
  randommod.h ssh.h e.h str.h packetparser.h subprocess.h sshcrypto.h \
  crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
@@ -641,8 +668,8 @@ packet_channel_open.o: packet_channel_open.c buf.h \
  global.h log.h packetparser.h str.h packet.h sshcrypto.h crypto.h \
  ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
@@ -671,8 +698,8 @@ packet_channel_request.o: packet_channel_request.c buf.h \
  global.h log.h str.h packetparser.h packet.h sshcrypto.h crypto.h \
  ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
@@ -684,12 +711,13 @@ packet_channel_request.o: packet_channel_request.c buf.h \
 packet_channel_send.o: packet_channel_send.c bug.h global.h e.h log.h \
  buf.h ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h channel.h \
  iptostr.h porttostr.h limit.h haslimits.h account.h ssh.h packet.h \
- sshcrypto.h crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
- ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
- crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
- crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
+ sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
+ ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
+ ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
+ ../cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
+ haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
+ crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
+ haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h
@@ -711,8 +739,8 @@ packet_get.o: packet_get.c byte.h e.h bug.h global.h log.h \
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_get.c
 
 packet_global_request.o: packet_global_request.c buf.h \
- ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h bug.h global.h e.h \
- log.h packet.h sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
+ ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h bug.h global.h \
+ e.h log.h packet.h sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
  ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
  ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
  ../cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
@@ -727,13 +755,13 @@ packet_global_request.o: packet_global_request.c buf.h \
 
 packet_hello.o: packet_hello.c buf.h ../cryptoint/crypto_uint8.h \
  ../cryptoint/crypto_uint32.h byte.h writeall.h purge.h cleanup.h log.h \
- str.h getln.h e.h packet.h sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
- ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
- ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
- ../cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
- haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
- crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
- haslibntruprime.h crypto_kem_sntrup761x25519.h \
+ str.h getln.h e.h packet.h sshcrypto.h crypto.h \
+ ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
+ ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
+ crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
@@ -744,8 +772,8 @@ packet_kex.o: packet_kex.c buf.h ../cryptoint/crypto_uint8.h \
  ../cryptoint/crypto_uint32.h ssh.h sshcrypto.h crypto.h \
  ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
@@ -759,8 +787,8 @@ packet_kexdh.o: packet_kexdh.c buf.h ../cryptoint/crypto_uint8.h \
  ../cryptoint/crypto_uint32.h ssh.h e.h byte.h sshcrypto.h crypto.h \
  ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
@@ -771,11 +799,11 @@ packet_kexdh.o: packet_kexdh.c buf.h ../cryptoint/crypto_uint8.h \
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c packet_kexdh.c
 
 packet_put.o: packet_put.c ../cryptoint/crypto_uint32.h buf.h \
- ../cryptoint/crypto_uint8.h bug.h global.h e.h log.h sshcrypto.h crypto.h \
- ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
+ ../cryptoint/crypto_uint8.h bug.h global.h e.h log.h sshcrypto.h \
+ crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
@@ -788,8 +816,8 @@ packet_recv.o: packet_recv.c e.h buf.h ../cryptoint/crypto_uint8.h \
  ../cryptoint/crypto_uint32.h purge.h cleanup.h packet.h sshcrypto.h \
  crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
@@ -800,12 +828,13 @@ packet_recv.o: packet_recv.c e.h buf.h ../cryptoint/crypto_uint8.h \
 
 packet_send.o: packet_send.c writeall.h e.h byte.h purge.h cleanup.h \
  packet.h buf.h ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h \
- sshcrypto.h crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
- ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
- crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
- crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
+ sshcrypto.h crypto.h ../cryptoint/crypto_int16.h \
+ ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
+ ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
+ ../cryptoint/crypto_uint64.h crypto_verify_16.h crypto_verify_32.h \
+ haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
+ crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
+ haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h limit.h haslimits.h \
@@ -862,8 +891,8 @@ sc25519.o: sc25519.c ../cryptoint/crypto_int64.h \
  sc25519.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c sc25519.c
 
-scp384.o: scp384.c cleanup.h scp384.h fep384.h ../cryptoint/crypto_uint32.h \
- ../cryptoint/crypto_uint64.h
+scp384.o: scp384.c cleanup.h scp384.h fep384.h \
+ ../cryptoint/crypto_uint32.h ../cryptoint/crypto_uint64.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c scp384.c
 
 sig.o: sig.c sig.h
@@ -886,14 +915,14 @@ sshcrypto.o: sshcrypto.c purge.h cleanup.h bug.h global.h e.h log.h str.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c sshcrypto.c
 
-sshcrypto_cipher.o: sshcrypto_cipher.c crypto.h ../cryptoint/crypto_int16.h \
- ../cryptoint/crypto_int32.h ../cryptoint/crypto_int64.h \
- ../cryptoint/crypto_int8.h ../cryptoint/crypto_uint16.h \
- ../cryptoint/crypto_uint32.h ../cryptoint/crypto_uint64.h \
- ../cryptoint/crypto_uint8.h crypto_verify_16.h crypto_verify_32.h \
- haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
- crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
- haslibntruprime.h crypto_kem_sntrup761x25519.h \
+sshcrypto_cipher.o: sshcrypto_cipher.c crypto.h \
+ ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
+ ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint32.h \
+ ../cryptoint/crypto_uint64.h ../cryptoint/crypto_uint8.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
+ crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h stringparser.h e.h log.h \
@@ -906,10 +935,10 @@ sshcrypto_cipher_chachapoly.o: sshcrypto_cipher_chachapoly.c \
  purge.h cleanup.h sshcrypto.h buf.h ../cryptoint/crypto_uint8.h crypto.h \
  ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_32.h \
- haslibrandombytes.h randombytes.h crypto_hash_sha256.h \
- crypto_hash_sha512.h haslib25519.h crypto_kem_sntrup761.h \
- haslibntruprime.h crypto_kem_sntrup761x25519.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
+ crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h bug.h global.h log.h \
@@ -943,6 +972,21 @@ sshcrypto_kex_curve25519.o: sshcrypto_kex_curve25519.c buf.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h purge.h cleanup.h \
  sshcrypto.h
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c sshcrypto_kex_curve25519.c
+
+sshcrypto_kex_session_id.o: sshcrypto_kex_session_id.c ../sshcrypto_kex.c \
+ ../crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
+ ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint32.h \
+ ../cryptoint/crypto_uint64.h ../cryptoint/crypto_uint8.h \
+ ../crypto_verify_16.h ../crypto_verify_32.h haslibrandombytes.h \
+ ../randombytes.h ../crypto_hash_sha256.h ../crypto_hash_sha512.h \
+ haslib25519.h ../crypto_kem_sntrup761.h haslibntruprime.h \
+ ../crypto_kem_sntrup761x25519.h ../crypto_onetimeauth_poly1305.h \
+ haslib1305.h ../poly1305.h ../crypto_scalarmult_curve25519.h \
+ ../crypto_dh_x25519.h ../crypto_sign_ed25519.h ../crypto_sort_uint32.h \
+ ../crypto_stream_chacha20.h ../stringparser.h ../str.h ../byte.h ../e.h \
+ ../log.h ../bug.h ../global.h ../sshcrypto.h ../buf.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -I. -c sshcrypto_kex_session_id.c
 
 sshcrypto_kex_sntrup761x25519.o: sshcrypto_kex_sntrup761x25519.c buf.h \
  ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h crypto.h \
@@ -1013,8 +1057,8 @@ subprocess_sign.o: subprocess_sign.c load.h log.h open.h writeall.h \
  buf.h ../cryptoint/crypto_uint8.h ../cryptoint/crypto_uint32.h crypto.h \
  ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
  ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h crypto_verify_16.h \
- crypto_verify_32.h haslibrandombytes.h randombytes.h \
+ ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint64.h \
+ crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
  crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
  crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
@@ -1034,17 +1078,16 @@ test-crypto.o: test-crypto.c ../cryptoint/crypto_uint8.h \
  crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
  crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
  crypto_sort_uint32.h crypto_stream_chacha20.h _crypto-test_verify_16.inc \
- _crypto-test_verify_32.inc _crypto-test_verify_48.inc \
- _crypto-test_verify_96.inc \
- _crypto-test_sort_uint32.inc \
- _crypto-test_hash_sha256.inc _crypto-test_hash_sha512.inc \
- _crypto-test_xof_shake.inc crypto_xof_shake128.h crypto_xof_shake256.h \
- _crypto-test_sign_ed25519.inc _crypto-test_kem_sntrup761.inc \
- _crypto-test_dh_x25519.inc _crypto-test_onetimeauth_poly1305.inc \
- _crypto-test_hash_sha384.inc _crypto-test_dh_nistp384.inc \
- _crypto-test_sign_nistp384.inc crypto_dh_nistp384.h crypto_hash_sha384.h \
- crypto_sign_nistp384.h crypto_verify_48.h crypto_verify_96.h \
- gep384.h fep384.h scp384.h nistp384.h
+ _crypto-test_verify_32.inc _crypto-test_verify_48.inc crypto_verify_48.h \
+ _crypto-test_verify_96.inc crypto_verify_96.h \
+ _crypto-test_sort_uint32.inc _crypto-test_hash_sha256.inc \
+ _crypto-test_hash_sha512.inc _crypto-test_hash_sha384.inc \
+ crypto_hash_sha384.h _crypto-test_xof_shake.inc crypto_xof_shake128.h \
+ crypto_xof_shake256.h _crypto-test_sign_ed25519.inc \
+ _crypto-test_sign_nistp384.inc crypto_sign_nistp384.h nistp384.h \
+ _crypto-test_kem_sntrup761.inc _crypto-test_dh_x25519.inc \
+ _crypto-test_dh_nistp384.inc crypto_dh_nistp384.h gep384.h fep384.h \
+ scp384.h _crypto-test_onetimeauth_poly1305.inc
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c test-crypto.c
 
 tinysshd.o: tinysshd.c str.h main.h
@@ -1088,8 +1131,9 @@ _tinysshd-test-channel-protocol: _tinysshd-test-channel-protocol.o $(OBJECTS) ra
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-channel-protocol _tinysshd-test-channel-protocol.o \
 	$(OBJECTS) $(LDFLAGS) `cat libs` randombytes.o
 
-_tinysshd-test-closefrom: _tinysshd-test-closefrom.o p_closefrom.o
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ _tinysshd-test-closefrom.o p_closefrom.o $(LDFLAGS)
+_tinysshd-test-closefrom: _tinysshd-test-closefrom.o p_closefrom.o libs
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-closefrom _tinysshd-test-closefrom.o \
+	p_closefrom.o $(LDFLAGS) `cat libs`
 
 _tinysshd-test-global-request: _tinysshd-test-global-request.o $(OBJECTS) randombytes.o libs
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-global-request _tinysshd-test-global-request.o \
@@ -1107,6 +1151,10 @@ _tinysshd-test-ignore: _tinysshd-test-ignore.o $(OBJECTS) randombytes.o libs
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-ignore _tinysshd-test-ignore.o \
 	$(OBJECTS) $(LDFLAGS) `cat libs` randombytes.o
 
+_tinysshd-test-kex-loworder: _tinysshd-test-kex-loworder.o $(OBJECTS) randombytes.o libs
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-kex-loworder _tinysshd-test-kex-loworder.o \
+	$(OBJECTS) $(LDFLAGS) `cat libs` randombytes.o
+
 _tinysshd-test-kex-protocol: _tinysshd-test-kex-protocol.o $(OBJECTS) randombytes.o libs
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-kex-protocol _tinysshd-test-kex-protocol.o \
 	$(OBJECTS) $(LDFLAGS) `cat libs` randombytes.o
@@ -1119,12 +1167,16 @@ _tinysshd-test-kex2: _tinysshd-test-kex2.o $(OBJECTS) randombytes.o libs
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-kex2 _tinysshd-test-kex2.o \
 	$(OBJECTS) $(LDFLAGS) `cat libs` randombytes.o
 
+_tinysshd-test-log: _tinysshd-test-log.o $(OBJECTS) randombytes.o libs
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-log _tinysshd-test-log.o \
+	$(OBJECTS) $(LDFLAGS) `cat libs` randombytes.o
+
 _tinysshd-test-packet: _tinysshd-test-packet.o $(OBJECTS) randombytes.o libs
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-packet _tinysshd-test-packet.o \
 	$(OBJECTS) $(LDFLAGS) `cat libs` randombytes.o
 
 _tinysshd-test-pty: _tinysshd-test-pty.o p_login_tty.o p_openpty.o libs
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ _tinysshd-test-pty.o \
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-pty _tinysshd-test-pty.o \
 	p_login_tty.o p_openpty.o $(LDFLAGS) `cat libs`
 
 _tinysshd-test-rekey-protocol: _tinysshd-test-rekey-protocol.o $(OBJECTS) randombytes.o libs
@@ -1150,6 +1202,10 @@ test-crypto: test-crypto.o $(OBJECTS) libs
 tinysshd: tinysshd.o $(OBJECTS) randombytes.o libs
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o tinysshd tinysshd.o \
 	$(OBJECTS) $(LDFLAGS) `cat libs` randombytes.o
+
+_tinysshd-test-session-id: _tinysshd-test-session-id.o sshcrypto_kex_session_id.o $(filter-out sshcrypto_kex.o,$(OBJECTS)) randombytes.o libs
+	$(CC) $(CFLAGS) $(CPPFLAGS) -o _tinysshd-test-session-id _tinysshd-test-session-id.o \
+	sshcrypto_kex_session_id.o $(filter-out sshcrypto_kex.o,$(OBJECTS)) $(LDFLAGS) `cat libs` randombytes.o
 
 hasclosefrom.h: tryfeature.sh hasclosefrom.c libs
 	env CC="$(CC)" CFLAGS="$(CFLAGS)" LDFLAGS="$(LDFLAGS) `cat libs`" \
@@ -1334,9 +1390,17 @@ test-crypto-verify.out: $(PROGRAMS) $(LINKS) test-crypto-verify.sh test-crypto-v
 	sh test-crypto-verify.sh >test-crypto-verify.out
 	cmp test-crypto-verify.exp test-crypto-verify.out
 
+test-kex-loworder.out: $(PROGRAMS) $(LINKS) test-kex-loworder.sh test-kex-loworder.exp
+	sh test-kex-loworder.sh >test-kex-loworder.out
+	cmp test-kex-loworder.exp test-kex-loworder.out
+
 test-kex-protocol.out: $(PROGRAMS) $(LINKS) test-kex-protocol.sh test-kex-protocol.exp
 	sh test-kex-protocol.sh >test-kex-protocol.out
 	cmp test-kex-protocol.exp test-kex-protocol.out
+
+test-log.out: $(PROGRAMS) $(LINKS) test-log.sh test-log.exp
+	sh test-log.sh >test-log.out
+	cmp test-log.exp test-log.out
 
 test-packet-global-request.out: $(PROGRAMS) $(LINKS) test-packet-global-request.sh test-packet-global-request.exp
 	sh test-packet-global-request.sh >test-packet-global-request.out
@@ -1404,47 +1468,6 @@ tinysshnoneauthd: tinysshd
 	rm -f tinysshnoneauthd
 	ln -s tinysshd tinysshnoneauthd
 
-_tinysshd-test-session-id: $(AUTOHEADERS) _tinysshd-test-session-id.o \
-  sshcrypto_kex_session_id.o $(filter-out sshcrypto_kex.o,$(OBJECTS)) \
-  randombytes.o libs
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ _tinysshd-test-session-id.o \
-	sshcrypto_kex_session_id.o $(filter-out sshcrypto_kex.o,$(OBJECTS)) \
-	$(LDFLAGS) `cat libs` randombytes.o
-
-sshcrypto_kex_session_id.o: sshcrypto_kex_session_id.c ../sshcrypto_kex.c
-	$(CC) $(CFLAGS) $(CPPFLAGS) -I. -c sshcrypto_kex_session_id.c
-
 clean:
-	rm -f *.log *.o *.out libs $(PROGRAMS) $(LINKS) $(SSHLINKS) \
-	  $(SSHPROGRAMS) $(AUTOHEADERS)
+	rm -f *.log *.o *.out libs $(PROGRAMS) $(LINKS) $(SSHLINKS) $(SSHPROGRAMS) $(AUTOHEADERS)
 	rm -rf -- keydir keydir-ignore keydirm keydirp -m -r
-
-_tinysshd-test-log.o: _tinysshd-test-log.c log.h
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-log.c
-
-_tinysshd-test-log: _tinysshd-test-log.o $(OBJECTS) randombytes.o libs
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ _tinysshd-test-log.o $(OBJECTS) $(LDFLAGS) `cat libs` randombytes.o
-
-test-log.out: $(PROGRAMS) $(LINKS) test-log.sh test-log.exp
-	sh test-log.sh >$@
-	cmp test-log.exp $@
-
-_tinysshd-test-kex-loworder.o: _tinysshd-test-kex-loworder.c byte.h \
- crypto.h ../cryptoint/crypto_int16.h ../cryptoint/crypto_int32.h \
- ../cryptoint/crypto_int64.h ../cryptoint/crypto_int8.h \
- ../cryptoint/crypto_uint16.h ../cryptoint/crypto_uint32.h \
- ../cryptoint/crypto_uint64.h ../cryptoint/crypto_uint8.h \
- crypto_verify_16.h crypto_verify_32.h haslibrandombytes.h randombytes.h \
- crypto_hash_sha256.h crypto_hash_sha512.h haslib25519.h \
- crypto_kem_sntrup761.h haslibntruprime.h crypto_kem_sntrup761x25519.h \
- crypto_onetimeauth_poly1305.h haslib1305.h poly1305.h \
- crypto_scalarmult_curve25519.h crypto_dh_x25519.h crypto_sign_ed25519.h \
- crypto_sort_uint32.h crypto_stream_chacha20.h sshcrypto.h buf.h
-	$(CC) $(CFLAGS) $(CPPFLAGS) -c _tinysshd-test-kex-loworder.c
-
-_tinysshd-test-kex-loworder: _tinysshd-test-kex-loworder.o $(OBJECTS) randombytes.o libs
-	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ _tinysshd-test-kex-loworder.o $(OBJECTS) $(LDFLAGS) `cat libs` randombytes.o
-
-test-kex-loworder.out: $(PROGRAMS) $(LINKS) test-kex-loworder.sh test-kex-loworder.exp
-	sh test-kex-loworder.sh >$@
-	cmp test-kex-loworder.exp $@
