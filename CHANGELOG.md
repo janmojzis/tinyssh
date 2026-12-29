@@ -1,4 +1,4 @@
-### UNRELEASED
+### 20261229 (pre-release)
 - Added support for `ssh-mldsa87-p384` composite signatures, which combine ML-DSA-87 and ECDSA over NIST P-384.
 
 Other:

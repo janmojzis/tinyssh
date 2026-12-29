@@ -39,7 +39,7 @@ rm -r /etc/tinyssh/sshkeydir.new
 * beta(updated): 2018.01.01 - ????.??.?? (ready for production use)
 * stable: expected ????.??.?? - (ready for production use - including post-quantum crypto)
 
-### Current release (20261101) ###
+### Current release (20261229) ###
 * beta release
 
 ### How-to compile and install ###
