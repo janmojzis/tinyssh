@@ -21,6 +21,20 @@ print error messages (default)
 directory for TinySSH keys, typically /etc/tinyssh/sshkeydir
 .SH EXAMPLE
 tinysshd\-makekey /etc/tinyssh/sshkeydir
+.SH ADDING A NEW KEY TYPE
+.B tinysshd\-makekey
+fails if
+.I keydir
+exists. To add the ssh\-mldsa87\-p384 key to an existing directory, create a new directory and move the key, secret\-key first:
+.sp
+.nf
+.RS 2
+tinysshd\-makekey /etc/tinyssh/sshkeydir.new
+mv /etc/tinyssh/sshkeydir.new/.mldsa87\-p384.sk /etc/tinyssh/sshkeydir/
+mv /etc/tinyssh/sshkeydir.new/mldsa87\-p384.pk /etc/tinyssh/sshkeydir/
+rm \-r /etc/tinyssh/sshkeydir.new
+.RE
+.fi
 .SH SEE ALSO
 .BR tinysshd (8),
 .BR tinysshd\-printkey (8)

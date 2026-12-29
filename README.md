@@ -23,7 +23,15 @@ TinySSH supports the following SSHv2 algorithms:
 
 TinySSH also supports the OpenSSH strict key-exchange extension `kex-strict-s-v00@openssh.com`.
 
-The `curve25519-sha256` algorithms can be disabled with `-S`. The post-quantum `sntrup761x25519-sha512@openssh.com` algorithm can be disabled with `-P`.
+The `curve25519-sha256` and `ssh-ed25519` algorithms can be disabled with `-S`. The post-quantum `sntrup761x25519-sha512`, `sntrup761x25519-sha512@openssh.com` and `ssh-mldsa87-p384` algorithms can be disabled with `-P`.
+
+`tinysshd-makekey` creates only a new key-directory. To add the `ssh-mldsa87-p384` key to an existing one:
+~~~
+tinysshd-makekey /etc/tinyssh/sshkeydir.new
+mv /etc/tinyssh/sshkeydir.new/.mldsa87-p384.sk /etc/tinyssh/sshkeydir/
+mv /etc/tinyssh/sshkeydir.new/mldsa87-p384.pk /etc/tinyssh/sshkeydir/
+rm -r /etc/tinyssh/sshkeydir.new
+~~~
 
 ### Project timeline ###
 * <strike>experimental: 2014.01.01 - 2014.12.31 (experimentation)</strike>
